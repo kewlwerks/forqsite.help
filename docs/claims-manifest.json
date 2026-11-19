@@ -68,6 +68,51 @@
       "commit": "afed86a7",
       "date": "2026-10-06",
       "scope": "Page footer: every GAP entry on the page, one claim per entry for its problem statement and evidence rows, except the GAP-012 evidence rows, which carry their own table-row stamp."
+    },
+    {
+      "id": "S-08",
+      "page": "index.html",
+      "location": "Production install route, footer of the \"Custom domains: verification and on-demand TLS\" section",
+      "text": "verified 2026-10-06 against kewlwerks/forqsite@afed86a7",
+      "commit": "afed86a7",
+      "date": "2026-10-06",
+      "scope": "Section footer: the Custom domains section, back to its h2 heading, and the Caddyfile block and the opt-in Docker sentence it explains. Reading taken: the Step 4 Caddyfile's admin and wildcard blocks are the page's earlier install guidance, not claims of this footer."
+    },
+    {
+      "id": "S-09",
+      "page": "index.html",
+      "location": "Architecture (Production topology) route, footer of the \"Public media host and signed links\" section",
+      "text": "verified 2026-10-06 against kewlwerks/forqsite@afed86a7",
+      "commit": "afed86a7",
+      "date": "2026-10-06",
+      "scope": "Section footer: the Public media host and signed links section, back to its h2 heading, and the scheduler row for notifications-drain."
+    },
+    {
+      "id": "S-10",
+      "page": "index.html",
+      "location": "Operations (Day-two runbook) route, footer of the last section, \"Site settings\"",
+      "text": "verified 2026-10-06 against kewlwerks/forqsite@afed86a7",
+      "commit": "afed86a7",
+      "date": "2026-10-06",
+      "scope": "Section footer covering the five sections added after the Incidents table, back to the \"Health states and uptime monitoring\" heading: that section, Content import, Form inbox and per-site notice recipients, Content doctor and Site settings."
+    },
+    {
+      "id": "S-11",
+      "page": "index.html",
+      "location": "Provider lifecycle route, footer of the page (after the Trust model callout)",
+      "text": "verified 2026-10-06 against kewlwerks/forqsite@afed86a7",
+      "commit": "afed86a7",
+      "date": "2026-10-06",
+      "scope": "Reading taken: a page footer covering only the passages this release edited, not the whole route: the editor-contract check under the swap, the Known deviations paragraph and the media bullet under Where a pack comes from, and the boot steps note."
+    },
+    {
+      "id": "S-12",
+      "page": "index.html",
+      "location": "Backup & recovery route, footer after the restore notes",
+      "text": "verified 2026-10-06 against kewlwerks/forqsite@afed86a7",
+      "commit": "afed86a7",
+      "date": "2026-10-06",
+      "scope": "Reading taken: a footer covering only the passages this release edited: the embed list in 4, the password source and the wipe sentence in the restore notes."
     }
   ],
   "claims": [
@@ -412,8 +457,8 @@
       "id": "C-005",
       "page": "index.html",
       "location": "Operations route, \"Provider packs (condensed)\" section, \"Block configuration.\" paragraph",
-      "claim": "Block settings are a jsonb column on the block row; on every save the platform strips undeclared keys from each block the author changed and parses the rest against the block type's dataSchema, and a block that does not parse is held at its stored state while the rest of the page saves, with a block the author did not change written as stored.",
-      "quote": "A block whose data does not parse is held at its stored state",
+      "claim": "Block settings are a jsonb column on the block row; the page editors' saves (savePageBlocksAction and saveOrgPageBlocksAction) strip undeclared keys from each block the author changed, parse the rest against the block type's dataSchema, and hold a block that does not parse at its stored state while the rest of the page saves; the template create and promote actions treat a held block as a refusal of the whole action; a save with no stored page (saveBlockAction, bundle and content-bundle import) validates every block and refuses the whole save when one fails.",
+      "quote": "Only these saves hold a refused block at its stored state",
       "evidence": [
         {
           "path": "src/db/schema/content.ts",
@@ -434,11 +479,43 @@
         {
           "path": "src/services/block-registry/index.ts",
           "symbol": "const hold = (issues: BlockIssue[]) => {"
+        },
+        {
+          "path": "src/services/block-registry/index.ts",
+          "symbol": " * A parse failure rejects the whole save with `invalid_data` — never a per-block"
+        },
+        {
+          "path": "src/services/block-registry/index.ts",
+          "symbol": "if (resolution) return resolveBlocksAgainstStored(registry, blocks, logLabel, resolution)"
+        },
+        {
+          "path": "src/app/actions/blocks.ts",
+          "symbol": "validateBlockDataAgainstRegistry(blockDataArray, 'savePageBlocksAction', {"
+        },
+        {
+          "path": "src/app/actions/org-blocks.ts",
+          "symbol": "validateBlockDataAgainstRegistry(blockDataArray, 'saveOrgPageBlocksAction', {"
+        },
+        {
+          "path": "src/app/actions/blocks.ts",
+          "symbol": "'saveBlockAction',"
+        },
+        {
+          "path": "src/app/actions/page-templates.ts",
+          "symbol": "? `This page holds blocks that cannot go into a template."
+        },
+        {
+          "path": "src/services/migration/bundle.ts",
+          "symbol": "throw new Error(`Invalid block data:\\n${dataFailures.join('\\n')}`)"
+        },
+        {
+          "path": "src/services/migration/content-bundle.ts",
+          "symbol": "'importTenantFromArchive',"
         }
       ],
       "stamp": "S-03",
       "result": "changed",
-      "note": "CHANGED: was \"A block whose data does not parse rejects\" the whole save with an invalid-data error; now \"A block whose data does not parse is held at its stored state\" while the rest of the page saves, and only blocks the author changed are validated."
+      "note": "CHANGED: was \"A block whose data does not parse is held at its stored state\" on every save, with a block the author did not change written as stored; now \"Only these saves hold a refused block at its stored state\": the page-editor saves hold it, the template actions refuse the whole action, and a save with no stored page refuses the whole save. (Earlier change: was \"A block whose data does not parse rejects\" the whole save with an invalid-data error.)"
     },
     {
       "id": "C-006",
@@ -1537,6 +1614,684 @@
         }
       ],
       "stamp": "S-07",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+    },
+    {
+      "id": "C-049",
+      "page": "index.html",
+      "location": "Production install route, \"Custom domains: verification and on-demand TLS\" section, verification paragraphs",
+      "claim": "A custom domain is verified by a TXT record _forqsite-verify.<domain> carrying a token, plus a CNAME (at an apex an ALIAS, ANAME or flattened CNAME) to the managed hostname; Check DNS reads the TXT record at 1.1.1.1, 8.8.8.8 and 9.9.9.9 and no other resolver, needs outbound DNS on port 53, and refuses a second check inside 30 seconds.",
+      "quote": "Check DNS looks the TXT record up at 1.1.1.1, 8.8.8.8 and 9.9.9.9 and no other resolver",
+      "evidence": [
+        {
+          "path": "src/services/tenant/domain-verification-dns.ts",
+          "symbol": "export const VERIFICATION_RESOLVERS = ['1.1.1.1', '8.8.8.8', '9.9.9.9'] as const"
+        },
+        {
+          "path": "src/app/admin/[orgSlug]/(org-shell)/[tenantSlug]/settings/domains/page.tsx",
+          "symbol": "dnsRecordName={`_forqsite-verify.${d.domain}`}"
+        },
+        {
+          "path": "src/services/tenants.ts",
+          "symbol": "const waitSeconds = Math.ceil(30 - elapsedSeconds)"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "at 1.1.1.1, 8.8.8.8 and 9.9.9.9 and no other DNS server, and marks the domain verified when"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "such as `mybrand.com` where a CNAME is not allowed, the DNS provider's ALIAS, ANAME or"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "what it found, and when to retry. The app needs outbound DNS (UDP and TCP port 53) to those"
+        }
+      ],
+      "stamp": "S-08",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+    },
+    {
+      "id": "C-050",
+      "page": "index.html",
+      "location": "Production install route, \"Custom domains: verification and on-demand TLS\" section, verification paragraphs and the CUSTOM_DOMAIN_DNS_TARGET note",
+      "claim": "Check DNS does not check what address the domain resolves to, and the runbook never gives a customer an edge IP, while the Domains screen still shows an apex customer an A record for CUSTOM_DOMAIN_DNS_TARGET or a placeholder.",
+      "quote": "It does not check what address the domain resolves to, and the runbook never gives a customer an edge IP",
+      "evidence": [
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "seconds. It does not check what address the domain resolves to. A second check within 30"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "flattened CNAME to that managed hostname. A partner is never given an edge IP address."
+        },
+        {
+          "path": "src/app/admin/[orgSlug]/(org-shell)/[tenantSlug]/settings/domains/DomainActions.tsx",
+          "symbol": "{dnsTarget ?? 'your forqsite server\\'s public IP address — ask your operator'}"
+        }
+      ],
+      "stamp": "S-08",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+    },
+    {
+      "id": "C-051",
+      "page": "index.html",
+      "location": "Production install route, \"Custom domains: verification and on-demand TLS\" section, TLS paragraph",
+      "claim": "Caddy asks GET /api/internal/tls-ask?domain=<hostname> before issuing a certificate; the app answers 200 only for a verified custom domain whose tenant is neither archived nor deleted, 404 otherwise, 400 for a missing or malformed domain and 503 when its database check fails, and serves the path only when the request's Host is 127.0.0.1.",
+      "quote": "The app answers 200 only for a verified custom domain whose tenant is neither archived nor deleted",
+      "evidence": [
+        {
+          "path": "src/app/api/internal/tls-ask/route.ts",
+          "symbol": "return new Response(null, { status: eligible ? 200 : 404 })"
+        },
+        {
+          "path": "src/app/api/internal/tls-ask/route.ts",
+          "symbol": "return new Response(null, { status: 400 })"
+        },
+        {
+          "path": "src/app/api/internal/tls-ask/route.ts",
+          "symbol": "return new Response(null, { status: 503 })"
+        },
+        {
+          "path": "src/middleware.ts",
+          "symbol": "const TLS_ASK_HOST = '127.0.0.1'"
+        },
+        {
+          "path": "src/middleware.ts",
+          "symbol": "if (pathname === TLS_ASK_PATH && hostname === TLS_ASK_HOST) {"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "Managed hostnames are never approved (the ring's wildcard covers them), and"
+        }
+      ],
+      "stamp": "S-08",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+    },
+    {
+      "id": "C-052",
+      "page": "index.html",
+      "location": "Production install route, \"Custom domains: verification and on-demand TLS\" section, Caddyfile rules paragraph and Step 4 block",
+      "claim": "The on_demand_tls option with an ask URL belongs in the Caddyfile's one global block, a Caddy carries at most one catch-all https:// block, it answers /api/internal/* with 404, and no edge Caddy carries a global acme_dns.",
+      "quote": "because Caddy refuses a second one; and keep one",
+      "evidence": [
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "on_demand_tls {"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "ask http://127.0.0.1:9900/api/internal/tls-ask"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "1. At most one ring per edge Caddy sets `FORQSITE_CADDY_ON_DEMAND`: two catch-all `https://`"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "2. No edge Caddy carries a global `acme_dns`. Caddy applies a global `acme_dns` to every ACME"
+        },
+        {
+          "path": "docs/deployment/forqsite.caddy.example",
+          "symbol": "https:// {"
+        },
+        {
+          "path": "docs/deployment/forqsite.caddy.example",
+          "symbol": "respond /api/internal/* 404"
+        }
+      ],
+      "stamp": "S-08",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+    },
+    {
+      "id": "C-053",
+      "page": "index.html",
+      "location": "Architecture route, \"Public media host and signed links\" section, first paragraph",
+      "claim": "MINIO_PUBLIC_URL is the public media host: every link the app emits for an object on the platform store is signed for it, the edge must proxy that host to the store with the Host unchanged, and boot refuses when APP_URL is https and the effective media scheme is http.",
+      "quote": "is the public media host: every link the app emits for an object on the platform store is signed for it",
+      "evidence": [
+        {
+          "path": "docs/configuration.md",
+          "symbol": "The edge must proxy this host to the store with the Host unchanged"
+        },
+        {
+          "path": "docs/configuration.md",
+          "symbol": "Boot refuses (`StartupConfigError`, key `MINIO_PUBLIC_URL`) when `APP_URL` is `https` and the effective media scheme is `http`."
+        },
+        {
+          "path": "src/lib/config.ts",
+          "symbol": "if (appScheme === 'https:' && effectiveMediaScheme(env) === 'http') {"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "proxied to the store with its `Host`, path and query unchanged; any other request to that host"
+        }
+      ],
+      "stamp": "S-09",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+    },
+    {
+      "id": "C-054",
+      "page": "index.html",
+      "location": "Architecture route, \"Public media host and signed links\" section, lifetimes paragraph",
+      "claim": "A link in a page or API response is valid for 86400 s and a media-library batch-download link for 300 s, both fixed constants rather than environment settings, and a page carrying them renders dynamically and is sent Cache-Control: no-store.",
+      "quote": "Both lifetimes are fixed in the code",
+      "evidence": [
+        {
+          "path": "src/lib/storage/presign.ts",
+          "symbol": "export const PAGE_LINK_TTL_SECONDS = 86400"
+        },
+        {
+          "path": "src/lib/storage/presign.ts",
+          "symbol": "export const BATCH_DOWNLOAD_TTL_SECONDS = 300"
+        },
+        {
+          "path": "docs/configuration.md",
+          "symbol": "those pages render dynamically (Next sends them with `Cache-Control: no-store`)"
+        }
+      ],
+      "absent": [
+        {
+          "path": "src/lib/config.ts",
+          "symbol": "PAGE_LINK_TTL_SECONDS"
+        },
+        {
+          "path": "src/lib/config.ts",
+          "symbol": "BATCH_DOWNLOAD_TTL_SECONDS"
+        }
+      ],
+      "stamp": "S-09",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+    },
+    {
+      "id": "C-055",
+      "page": "index.html",
+      "location": "Operations route, \"Health states and uptime monitoring\" section, table",
+      "claim": "/api/health answers 200 with degraded:true when a pack was rejected, so a monitor that checks only the status code never sees it; a 503 with subsystem providers means the provider load failed as a whole, and a 503 with subsystem db or minio means that dependency is down.",
+      "quote": "A check on the status code alone never sees this.",
+      "evidence": [
+        {
+          "path": "src/app/api/health/route.ts",
+          "symbol": "return Response.json({ ok: true, degraded: true, rejectedPacks }, { status: 200 })"
+        },
+        {
+          "path": "src/app/api/health/route.ts",
+          "symbol": "return Response.json({ ok: false, subsystem: 'providers' }, { status: 503 })"
+        },
+        {
+          "path": "src/app/api/health/route.ts",
+          "symbol": "return Response.json({ ok: false, subsystem: 'db' }, { status: 503 })"
+        },
+        {
+          "path": "src/app/api/health/route.ts",
+          "symbol": "return Response.json({ ok: false, subsystem: 'minio' }, { status: 503 })"
+        },
+        {
+          "path": "src/app/api/health/route.ts",
+          "symbol": "}, 1500)"
+        }
+      ],
+      "stamp": "S-10",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+    },
+    {
+      "id": "C-056",
+      "page": "index.html",
+      "location": "Provider lifecycle route, \"Step 1, in order: the editor-contract check\" paragraphs",
+      "claim": "pnpm pack:editor-contract is checklist item 9, runs the pack's code, exits 1 for a fatal violation and 2 when it could not run; a block type no author can complete stays loaded, is offered disabled in both page editors' pickers and is listed under Editor contract on Block Providers.",
+      "quote": "It imports the pack's provider module, so it ",
+      "evidence": [
+        {
+          "path": "package.json",
+          "symbol": "\"pack:editor-contract\": \"tsx scripts/pack-editor-contract.ts\","
+        },
+        {
+          "path": "scripts/pack-editor-contract.ts",
+          "symbol": " * - 1: the walk reported at least one fatal violation."
+        },
+        {
+          "path": "scripts/pack-editor-contract.ts",
+          "symbol": " * ## This script runs the pack's code"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "A pack is not rejected for what the section lists. A block type with a **fatal** entry (one no"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "is offered disabled in both page editors' pickers, with the field and the reason in its"
+        }
+      ],
+      "stamp": "S-11",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+    },
+    {
+      "id": "C-057",
+      "page": "index.html",
+      "location": "Provider lifecycle route, \"Where a pack comes from\", Known deviations paragraph",
+      "claim": "known-deviations.md ships in the kit as forqsite's one list of where the platform differs from its contract documents, and currently holds KD-01, KD-02, KD-10 and KD-16.",
+      "quote": "It is forqsite's one list of where the platform differs from its own contract documents",
+      "evidence": [
+        {
+          "path": "docs/handoff/known-deviations.md",
+          "symbol": "## KD-01 — The import report does not list `publishedToSlugs` entries that name other tenants"
+        },
+        {
+          "path": "docs/handoff/known-deviations.md",
+          "symbol": "## KD-02 — The offline validator accepts a symbolic media reference"
+        },
+        {
+          "path": "docs/handoff/known-deviations.md",
+          "symbol": "## KD-10 — The import's link gate skips a value of only whitespace"
+        },
+        {
+          "path": "docs/handoff/known-deviations.md",
+          "symbol": "## KD-16 — The handle given to `aaac.generate` attributes storage and logs"
+        },
+        {
+          "path": "docs/handoff/known-deviations.md",
+          "symbol": "the platform meets its clause. Identifiers are not reused: a"
+        }
+      ],
+      "stamp": "S-11",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+    },
+    {
+      "id": "C-058",
+      "page": "index.html",
+      "location": "Operations route, \"Content import\" section",
+      "claim": "pnpm import:content --org --bundle imports a content bundle from the command line, --dry-run rehearses every check and writes nothing, and the exit codes are 0 valid with baseline types only, 10 valid but needing provider packs, 1 refused and 2 could not run.",
+      "quote": "which is never a verdict on the bundle",
+      "evidence": [
+        {
+          "path": "package.json",
+          "symbol": "\"import:content\": \"dotenv -e .env.local -- tsx scripts/import-content.ts\","
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "pnpm import:content --org <slug> --bundle <path/to/bundle.tar.gz> [options]"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "Exit codes: `0` DATA-VALID, baseline types only. `10` DATA-VALID, requires provider packs (named"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "in the printed report). `1` DATA-INVALID — the bundle (or an instance gate) refused the import."
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "`2` the import could not run at all — a bad invocation, an unreadable path, an unknown"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "organisation, or a database error. This is never a verdict about the bundle; treat it as \"try"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "`--dry-run` is the **first step of this procedure, not an optional extra.** It rehearses every"
+        }
+      ],
+      "stamp": "S-10",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+    },
+    {
+      "id": "C-059",
+      "page": "index.html",
+      "location": "Operations route, \"Form inbox and per-site notice recipients\" section, second paragraph",
+      "claim": "A stored page-form post is emailed to the site's own notice recipients (up to 5, set in settings/form-email) when SMTP is set up, directly and not through notifications-drain or ADMIN_NOTIFY_EMAIL.",
+      "quote": "When SMTP is set up, a stored post is emailed to them directly.",
+      "evidence": [
+        {
+          "path": "src/lib/form-notice.ts",
+          "symbol": "export const FORM_NOTICE_MAX_RECIPIENTS = 5"
+        },
+        {
+          "path": "src/services/content/submissions.ts",
+          "symbol": "if (!config.emailEnabled) return"
+        },
+        {
+          "path": "src/services/content/submissions.ts",
+          "symbol": "recipients: tenants.formNoticeRecipients,"
+        },
+        {
+          "path": "src/app/api/page-forms/[[...slug]]/route.ts",
+          "symbol": "void notifyPageFormPost(tenantId, id, {"
+        },
+        {
+          "path": "docs/block-provider-spec.md",
+          "symbol": "is also emailed to the addresses the site's administrators set, when the platform has email set up."
+        }
+      ],
+      "absent": [
+        {
+          "path": "src/services/scheduled/notifications-drain.ts",
+          "symbol": "notifyPageFormPost"
+        },
+        {
+          "path": "src/services/scheduled/notifications-drain.ts",
+          "symbol": "formNoticeRecipients"
+        }
+      ],
+      "stamp": "S-10",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+    },
+    {
+      "id": "C-060",
+      "page": "index.html",
+      "location": "Operations route, \"Form inbox and per-site notice recipients\" section, limits paragraph",
+      "claim": "A page-form post over 64 KiB or with more than 30 distinct fields is refused, a visitor gets 5 posts per hour per site, and a site sends at most 20 notice emails an hour.",
+      "quote": "Each visitor gets 5 posts per hour per site.",
+      "evidence": [
+        {
+          "path": "src/lib/page-form-post.ts",
+          "symbol": "export const PAGE_FORM_MAX_BODY_BYTES = 64 * 1024"
+        },
+        {
+          "path": "src/lib/page-form-post.ts",
+          "symbol": "export const PAGE_FORM_MAX_FIELDS = 30"
+        },
+        {
+          "path": "src/services/content/submissions.ts",
+          "symbol": "const CONTACT_RATE_LIMIT = 5"
+        },
+        {
+          "path": "src/services/content/submissions.ts",
+          "symbol": "export const FORM_NOTICE_SITE_HOURLY_CAP = 20"
+        }
+      ],
+      "stamp": "S-10",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+    },
+    {
+      "id": "C-061",
+      "page": "index.html",
+      "location": "Architecture route, \"What the scheduler owns\" table, notifications-drain row",
+      "claim": "notifications-drain mails the notifications queued for the operator to ADMIN_NOTIFY_EMAIL and marks them seen with no email when it is unset; page-form post notices do not go through it.",
+      "quote": "Drains queued notifications; mails them to ADMIN_NOTIFY_EMAIL if set.",
+      "evidence": [
+        {
+          "path": "src/services/scheduled/notifications-drain.ts",
+          "symbol": " *     derived from ADMIN_NOTIFY_EMAIL env var). If that is not set, the row is"
+        },
+        {
+          "path": "src/services/scheduled/notifications-drain.ts",
+          "symbol": " *   2. If config.adminNotifyEmail is set and config.emailEnabled, call sendEmail"
+        }
+      ],
+      "absent": [
+        {
+          "path": "src/services/scheduled/notifications-drain.ts",
+          "symbol": "notifyPageFormPost"
+        }
+      ],
+      "stamp": "S-09",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+    },
+    {
+      "id": "C-062",
+      "page": "index.html",
+      "location": "Operations route, \"Content doctor\" section",
+      "claim": "The content doctor at /platform-admin/content-doctor is read-only, counts stored block rows per organisation by class, including UNUSED_KEYS, over live blocks, page snapshots and templates.",
+      "quote": "is read-only: it changes nothing and shows no stored value.",
+      "evidence": [
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "The content doctor is a read-only Platform Admin page. It answers one question: for one"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "| `UNUSED_KEYS` | the schema would drop keys the row holds"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "| `RICHTEXT_NOT_LOADABLE` |"
+        },
+        {
+          "path": "src/app/platform-admin/content-doctor/page.tsx",
+          "symbol": "<h1 className=\"mb-2 text-2xl font-semibold text-gray-900\">Content doctor</h1>"
+        }
+      ],
+      "stamp": "S-10",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+    },
+    {
+      "id": "C-063",
+      "page": "index.html",
+      "location": "Operations route, \"Site settings\" section, Google tag item",
+      "claim": "A site's Google tag IDs (G-, GT- and AW- forms, up to five, no GTM- IDs) load Google's tag on every public page, the tag sets cookies, and forqsite shows no consent banner.",
+      "quote": "The tag sets cookies, and forqsite shows no consent banner.",
+      "evidence": [
+        {
+          "path": "src/lib/google-tag.ts",
+          "symbol": "export const GOOGLE_TAG_ID_CAP = 5"
+        },
+        {
+          "path": "src/lib/google-tag.ts",
+          "symbol": "const GA4_ID_RE = /^G-[A-Z0-9]{4,15}$/"
+        },
+        {
+          "path": "src/app/admin/[orgSlug]/(org-shell)/[tenantSlug]/settings/google-tag/page.tsx",
+          "symbol": "<p>These IDs load Google&apos;s tag on every public page of this site.</p>"
+        },
+        {
+          "path": "src/app/admin/[orgSlug]/(org-shell)/[tenantSlug]/settings/google-tag/page.tsx",
+          "symbol": "<p>There is no consent banner.</p>"
+        }
+      ],
+      "stamp": "S-10",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+    },
+    {
+      "id": "C-064",
+      "page": "index.html",
+      "location": "Operations route, \"Site settings\" section, Homepage item",
+      "claim": "A site's homepage is the explicitly designated page, otherwise a published page with the slug home, then index, and with neither visitors see a coming-soon placeholder.",
+      "quote": "With none designated, a published page with the slug",
+      "evidence": [
+        {
+          "path": "src/services/content/pages.ts",
+          "symbol": " *   2. otherwise a published content page with slug 'home' — source 'convention';"
+        },
+        {
+          "path": "src/services/content/pages.ts",
+          "symbol": " *   3. otherwise slug 'index' — source 'convention';"
+        },
+        {
+          "path": "src/app/admin/[orgSlug]/(org-shell)/[tenantSlug]/settings/homepage/page.tsx",
+          "symbol": "No homepage set — visitors see a coming-soon placeholder."
+        }
+      ],
+      "stamp": "S-10",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+    },
+    {
+      "id": "C-065",
+      "page": "index.html",
+      "location": "Backup & recovery route, \"4 — Config & packs\" paragraph",
+      "claim": "config/embed-providers.json is the embed block's provider list, a gitignored deployment file that replaces the committed default whole when present, with the default loading when it is absent.",
+      "quote": "it is the embed block's provider list, gitignored like the manifest, and when it is present it replaces the committed default whole",
+      "evidence": [
+        {
+          "path": "docs/configuration.md",
+          "symbol": "is the deployment's own file: git-ignored and baked into the image, never a run-time mount."
+        },
+        {
+          "path": "docs/configuration.md",
+          "symbol": "it replaces the default whole (replace, not merge: a default provider the file omits is not offered). When it is absent"
+        },
+        {
+          "path": "src/block-providers/core/index.ts",
+          "symbol": "type: 'embed_block',"
+        }
+      ],
+      "stamp": "S-12",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+    },
+    {
+      "id": "C-066",
+      "page": "index.html",
+      "location": "Backup & recovery route, restore notes",
+      "claim": "With the libpq variables unset, restore.sh takes the password from DATABASE_URL or from ~/.pgpass, so an exported PGPASSWORD with a password-less URL no longer authenticates.",
+      "quote": "no longer authenticates.",
+      "evidence": [
+        {
+          "path": "scripts/restore.sh",
+          "symbol": "# URL with no password is left as it is, and PGPASSWORD or ~/.pgpass supply one."
+        },
+        {
+          "path": "scripts/restore.sh",
+          "symbol": "if [[ \"$DATABASE_URL\" =~ ^(postgres(ql)?://)([^@/:]*):([^@/]*)@(.*)$ ]]; then"
+        }
+      ],
+      "stamp": "S-12",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+    },
+    {
+      "id": "C-067",
+      "page": "index.html",
+      "location": "Backup & recovery route, restore notes, wipe sentence",
+      "claim": "scripts/ring-db.sh wipe <database> empties a database in place, refuses a superuser, and refuses while any other client session is connected.",
+      "quote": "The wipe refuses a superuser and refuses while any other session is connected",
+      "evidence": [
+        {
+          "path": "scripts/ring-db.sh",
+          "symbol": "# It stops, dropping nothing, while any other client session is on the target, or while one of"
+        },
+        {
+          "path": "scripts/ring-db.sh",
+          "symbol": "# connects to, and stops before any other statement when the role is a superuser. backup, wipe,"
+        },
+        {
+          "path": "scripts/ring-db.sh",
+          "symbol": "#   wipe <database>             drops what the connected role owns in <database> (below)"
+        }
+      ],
+      "stamp": "S-12",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+    },
+    {
+      "id": "C-068",
+      "page": "index.html",
+      "location": "Provider lifecycle route, boot steps note",
+      "claim": "A manifest with no core provider entry is fatal to the whole load, checked after the loop over the packs.",
+      "quote": "One more check runs after step 07's loop over the packs, and it is fatal to the whole load",
+      "evidence": [
+        {
+          "path": "src/services/block-registry/loader.ts",
+          "symbol": "if (!providers.some((p) => p.id === 'core')) {"
+        },
+        {
+          "path": "src/services/block-registry/loader.ts",
+          "symbol": "throw new Error('Manifest is missing the mandatory core provider entry.')"
+        }
+      ],
+      "stamp": "S-11",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+    },
+    {
+      "id": "C-069",
+      "page": "index.html",
+      "location": "Provider lifecycle route, \"Where a pack comes from\", media bullet",
+      "claim": "Render-time media resolution takes a key from another tenant of the same organisation, while the handle's media.getUrl is scoped to the current tenant and returns a URL only for a key that tenant owns.",
+      "quote": "stays scoped to the current tenant and returns a URL only for a key that tenant owns",
+      "evidence": [
+        {
+          "path": "docs/block-provider-spec.md",
+          "symbol": "another tenant of the same organisation: it resolves there as it does on the tenant it was"
+        },
+        {
+          "path": "src/services/block-registry/handle.ts",
+          "symbol": "// Verify ownership: only return URL if media.tenant_id = ctx.tenantId"
+        },
+        {
+          "path": "docs/block-provider-spec.md",
+          "symbol": "Returns a URL only for a key the current tenant owns"
+        }
+      ],
+      "stamp": "S-11",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+    },
+    {
+      "id": "C-070",
+      "page": "index.html",
+      "location": "Production install route, intro paragraph (opt-in Docker sentence)",
+      "claim": "forqsite's opt-in Docker path brings ring scripts, ring-settings keys named STORE_*, EDGE_*, FORQSITE_CADDY_* and ROUTE53_*, and scripts/object-store-probe.ts.",
+      "quote": "none of them is covered here",
+      "evidence": [
+        {
+          "path": "scripts/ring-db.sh",
+          "symbol": "# ring-db.sh — Story INFRA-088. A ring's database steps, run as the database owner."
+        },
+        {
+          "path": "docs/configuration.md",
+          "symbol": "| `STORE_USER` |"
+        },
+        {
+          "path": "docs/configuration.md",
+          "symbol": "| `EDGE_SHARED_WITH` |"
+        },
+        {
+          "path": "docs/configuration.md",
+          "symbol": "| `FORQSITE_CADDY_HOSTS` |"
+        },
+        {
+          "path": "docs/configuration.md",
+          "symbol": "| `ROUTE53_IAM_USER` |"
+        },
+        {
+          "path": "scripts/object-store-probe.ts",
+          "symbol": "object-store-probe"
+        }
+      ],
+      "stamp": "S-08",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+    },
+    {
+      "id": "C-071",
+      "page": "index.html",
+      "location": "Environment variables route, EMBED_PROVIDERS_PATH row",
+      "claim": "EMBED_PROVIDERS_PATH defaults to config/embed-providers.json, a present file replaces the committed default whole, and any other problem with a present file stops boot.",
+      "quote": "Present, it replaces the committed default whole; absent, the default loads.",
+      "evidence": [
+        {
+          "path": "docs/configuration.md",
+          "symbol": "| `embedProvidersPath` | `EMBED_PROVIDERS_PATH` | `string` | No | `config/embed-providers.json` (relative to `cwd`) | BLOCKS-055 |"
+        },
+        {
+          "path": "src/instrumentation.ts",
+          "symbol": "checkEmbedProviders()"
+        },
+        {
+          "path": "docs/configuration.md",
+          "symbol": "other outcome for a present file (unreadable for another reason, invalid JSON, a parse failure, a failing example) throws an error"
+        }
+      ],
+      "stamp": "S-12",
       "result": "added",
       "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
     }
