@@ -84,7 +84,7 @@ at the tag.
 | CONTENT-046 | Known gaps: close GAP-009 and GAP-014, rewrite GAP-012 and GAP-013, re-pin GAP-004, and add the gaps the sweep found | complete |
 | CONTENT-047 | New operator-facing content: domains and TLS, media host, health states, editor contract, Known deviations, import, form inbox, content doctor, site settings, embed providers | complete |
 | CONTENT-049 | Fix CONTENT-047 review findings: valid Caddyfile, TXT caching note, GAP-012 link, C-005 evidence | complete |
-| CONTENT-048 | Release against cp-PM124-main (or the newest checkpoint at run time) | planned |
+| CONTENT-048 | Release against cp-PM124-main (or the newest checkpoint at run time) | complete |
 
 ## Story ordering
 

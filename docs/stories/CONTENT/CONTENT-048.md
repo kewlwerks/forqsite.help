@@ -2,7 +2,7 @@
 id: CONTENT-048
 rail: CONTENT
 title: "Release against cp-PM124-main (or the newest checkpoint at run time)"
-status: planned
+status: complete
 phase: "16"
 story_class: content
 execution: orchestrator
