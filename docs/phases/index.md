@@ -30,7 +30,7 @@ Each phase has a dedicated file in `docs/phases/`.
 | 14 | Release from a forqsite checkpoint tag: harden, restamp, release | complete | — | [phase-14.md](phase-14.md) |
 | 14-post1 | Release hardening before the second release | complete | — | [phase-14-post1.md](phase-14-post1.md) |
 | 15 | Keep the published docs correct: fix reader-facing errors, then release against current forqsite | complete | — | [phase-15.md](phase-15.md) |
-| 16 | Catch up with forqsite at cp-PM124-main, now that forqsite.com sends readers here | planned | — | [phase-16.md](phase-16.md) |
+| 16 | Catch up with forqsite at cp-PM124-main, now that forqsite.com sends readers here | complete | — | [phase-16.md](phase-16.md) |
 
 
 ## Backlog promotions
