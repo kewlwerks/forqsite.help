@@ -88,6 +88,17 @@ All references are to forqsite at `cp-PM124-main`.
     Back it up with `config/providers.json`. Core gains `embed_block`. Evidence:
     `configuration.md:546-554`.
 
+**Carried from CONTENT-044 review (two LOWs, 2026-11-19):**
+- Restore block: after the widened `unset` line, add that the password must then come from
+  `DATABASE_URL` in `.env.local` or from `~/.pgpass` (`PGPASSFILE` is not unset). An exported
+  `PGPASSWORD` with a password-less URL no longer authenticates.
+- The `scripts/ring-db.sh wipe` sentence: show it with the same `pnpm exec dotenv -e .env.local --`
+  wrapper the restore uses, and state that it refuses a superuser and refuses while other
+  sessions are connected.
+- Make the `MINIO_PUBLIC_URL` config row's pointer name the section this story actually adds,
+  and add the row's conditional requirement (when `APP_URL` is https and `MINIO_USE_SSL` is
+  not true).
+
 Add a manifest claim for each new factual statement that a forqsite change could later
 falsify, and at least one per numbered item:
 - result `added`, a new `C-` id, an `ADDED:` note;
