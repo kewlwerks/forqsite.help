@@ -1,6 +1,6 @@
 # forqsite.help
 
-Administrator documentation for [forqsite](https://github.com/nullvalues/forqsite) —
+Administrator documentation for [forqsite](https://github.com/kewlwerks/forqsite) —
 the self-hosted, multi-tenant website builder.
 
 **Live site:** the address is per-deployment and is published outside this tree, in the
@@ -115,7 +115,7 @@ checker reports stale, happen through the normal pairmode build loop: the refres
 written as stories in a phase doc, then built and reviewed per-story, not applied as
 freestanding hand-edits outside that process.
 
-Content is grounded in `nullvalues/forqsite@main`. When the repo changes in ways that
+Content is grounded in `kewlwerks/forqsite@main`. When the repo changes in ways that
 affect operators (config keys, scripts, install procedure, provider loading), the docs
 should be re-synced — the gap-handoff items in particular are point-in-time findings
 and should be pruned as Claude Code lands them.

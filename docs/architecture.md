@@ -327,7 +327,7 @@ committed version.
 | `stamps[].id` | string | in use | CONTENT-030 | The stamp id, `S-NN`. |
 | `stamps[].page` | string | in use | CONTENT-030 | The page the stamp is on, `index.html` or `gap-handoff.html`. |
 | `stamps[].location` | string | in use | CONTENT-030 | Where on the page the stamp sits. |
-| `stamps[].text` | string | in use | CONTENT-030, CONTENT-032, CONTENT-035 | The exact substring of the page's `bundle-template.py extract` output that contains `nullvalues/forqsite@<hex>`. It is not taken from the bundle or the rendered DOM, and it may be markup or script source (S-01 contains `<br>`, and S-06 is a JS array literal). |
+| `stamps[].text` | string | in use | CONTENT-030, CONTENT-032, CONTENT-035 | The exact substring of the page's `bundle-template.py extract` output that contains `kewlwerks/forqsite@<hex>`. It is not taken from the bundle or the rendered DOM, and it may be markup or script source (S-01 contains `<br>`, and S-06 is a JS array literal). |
 | `stamps[].commit` | string | in use | CONTENT-030, CONTENT-032 | The sha as printed in the stamp. Since CONTENT-032 every stamp commit equals `release.commit[:8]`. |
 | `stamps[].date` | string | in use | CONTENT-030 | The stamp's date in ISO form, while `text` carries the date in the stamp's own format. |
 | `stamps[].scope` | string | in use | CONTENT-030 | The coverage reading of the stamp, following the footer, inline and table-row rules of CONTENT-030 Instructions 4. |

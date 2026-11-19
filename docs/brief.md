@@ -65,7 +65,7 @@ _Things that might seem related but are intentional omissions:_
 
 - Hosting forqsite.com itself, or any other dogfooded forqsite property.
 - A CMS, admin UI, or dynamic content pipeline for these docs.
-- Live coupling to `nullvalues/forqsite`. The pages are reconciled with it at release time
+- Live coupling to `kewlwerks/forqsite`. The pages are reconciled with it at release time
   instead: forqsite's commits are walked from the new release back to the pinned release
   commit, every claim whose evidence moved is updated, and the result is released.
 

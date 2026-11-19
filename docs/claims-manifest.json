@@ -1,6 +1,6 @@
 {
   "release": {
-    "repo": "nullvalues/forqsite",
+    "repo": "kewlwerks/forqsite",
     "commit": "afed86a735c8d171be5ee42ce58fee5b7ea25e37",
     "committed": "2026-10-05",
     "pinned": "2026-10-06"
@@ -10,7 +10,7 @@
       "id": "S-01",
       "page": "index.html",
       "location": "Sidebar, under the \"Known gaps →\" link (every route)",
-      "text": "repo: nullvalues/forqsite@afed86a7<br>verified: 2026-10-06",
+      "text": "repo: kewlwerks/forqsite@afed86a7<br>verified: 2026-10-06",
       "commit": "afed86a7",
       "date": "2026-10-06",
       "scope": "The Known gaps callout: the claim that the linked gaps list (gap-handoff.html) is current at this commit."
@@ -19,7 +19,7 @@
       "id": "S-02",
       "page": "index.html",
       "location": "Operations (Day-two runbook) route, footer of the \"Upgrade\" section",
-      "text": "verified 2026-10-06 against nullvalues/forqsite@afed86a7",
+      "text": "verified 2026-10-06 against kewlwerks/forqsite@afed86a7",
       "commit": "afed86a7",
       "date": "2026-10-06",
       "scope": "Section footer: the \"Upgrade\" section, back to its h2 heading. Reading taken: the callout above that heading (a pointer to the Backup & recovery route) is navigation, not a claim, and is not covered."
@@ -28,7 +28,7 @@
       "id": "S-03",
       "page": "index.html",
       "location": "Operations (Day-two runbook) route, footer of the \"Provider packs (condensed)\" section",
-      "text": "verified 2026-10-06 against nullvalues/forqsite@afed86a7",
+      "text": "verified 2026-10-06 against kewlwerks/forqsite@afed86a7",
       "commit": "afed86a7",
       "date": "2026-10-06",
       "scope": "Section footer: the \"Provider packs (condensed)\" section, back to its h2 heading (the previous stamp closes the Upgrade section)."
@@ -37,7 +37,7 @@
       "id": "S-04",
       "page": "index.html",
       "location": "Promoting a change route, footer of the page (after \"Which collapses are safe\")",
-      "text": "verified 2026-10-06 against nullvalues/forqsite@afed86a7",
+      "text": "verified 2026-10-06 against kewlwerks/forqsite@afed86a7",
       "commit": "afed86a7",
       "date": "2026-10-06",
       "scope": "Reading taken: a page footer covering the whole Promoting a change route, not only its last h2 section. It is the only stamp on that route, it sits after the closing paragraph with extra spacing, and the page is one argument whose forqsite facts sit in its earlier sections. Advice to the operator (which environments to collapse) is not a forqsite claim and is not listed."
@@ -46,7 +46,7 @@
       "id": "S-05",
       "page": "gap-handoff.html",
       "location": "Intro, third paragraph (the ordering assumption), inline",
-      "text": "Verified 2026-10-06 against <span style=\"font-family:'Geist Mono',monospace; font-size:13px;\">nullvalues/forqsite@afed86a7</span>",
+      "text": "Verified 2026-10-06 against <span style=\"font-family:'Geist Mono',monospace; font-size:13px;\">kewlwerks/forqsite@afed86a7</span>",
       "commit": "afed86a7",
       "date": "2026-10-06",
       "scope": "Inline stamp: its own paragraph, the ordering assumption that production stays non-docker. Reading taken: it does not extend to the TL;DR ordering below it or to the GAP entries, which the footer stamp covers."
@@ -55,7 +55,7 @@
       "id": "S-06",
       "page": "gap-handoff.html",
       "location": "GAP-012 entry, last row of the EVIDENCE table",
-      "text": "['nullvalues/forqsite@afed86a7', 'every line above checked at this commit on 2026-10-06']",
+      "text": "['kewlwerks/forqsite@afed86a7', 'every line above checked at this commit on 2026-10-06']",
       "commit": "afed86a7",
       "date": "2026-10-06",
       "scope": "Table-row stamp: the five GAP-012 evidence rows above it. The GAP-012 entry as a whole (its problem statement) is a GAP entry and is covered by the footer stamp."
@@ -64,7 +64,7 @@
       "id": "S-07",
       "page": "gap-handoff.html",
       "location": "Page footer, below the last GAP entry",
-      "text": "forqsite known gaps · verified against nullvalues/forqsite@afed86a7 · 6 october 2026",
+      "text": "forqsite known gaps · verified against kewlwerks/forqsite@afed86a7 · 6 october 2026",
       "commit": "afed86a7",
       "date": "2026-10-06",
       "scope": "Page footer: every GAP entry on the page, one claim per entry for its problem statement and evidence rows, except the GAP-012 evidence rows, which carry their own table-row stamp."
@@ -108,10 +108,6 @@
         },
         {
           "path": "scripts/backup.sh",
-          "symbol": "pg_dump \"${DATABASE_URL}\" | gzip > \"$DUMP_FILE\""
-        },
-        {
-          "path": "scripts/backup.sh",
           "symbol": "mc mirror \"$DEST\" \"$BACKUP_S3_TARGET\""
         },
         {
@@ -149,10 +145,6 @@
         {
           "path": "scripts/backup.sh",
           "symbol": "set +x  # suppress tracing during password-sensitive commands"
-        },
-        {
-          "path": "scripts/backup.sh",
-          "symbol": "set -x"
         },
         {
           "path": "scripts/restore.sh",
@@ -219,16 +211,8 @@
           "symbol": "FORQSITE_CREDENTIALS_ENCRYPTION_KEY="
         },
         {
-          "path": "scripts/backup.sh",
-          "symbol": "the password must NOT appear on the command line"
-        },
-        {
           "path": "scripts/restore.sh",
           "symbol": "IDENTITY_ROW=\"$(psql -X -At -v ON_ERROR_STOP=1 \"${DATABASE_URL}\" -c \"SELECT current_database(), inet_server_addr(), inet_server_port()\" </dev/null)\""
-        },
-        {
-          "path": "scripts/restore.sh",
-          "symbol": "gunzip -c \"$BACKUP_FILE\" | psql -X -v ON_ERROR_STOP=1 \"${DATABASE_URL}\""
         },
         {
           "path": "scripts/restore.sh",
@@ -265,6 +249,18 @@
         {
           "path": "Dockerfile",
           "symbol": "CMD [\"sh\", \"-c\", \"node_modules/.bin/next start -H 0.0.0.0 -p ${PORT:-3000}\"]"
+        },
+        {
+          "path": "scripts/backup.sh",
+          "symbol": "pg_dump --format=custom --file \"$TMP_FILE\" \"${DATABASE_URL}\""
+        },
+        {
+          "path": "scripts/backup.sh",
+          "symbol": "The password never appears on a command line"
+        },
+        {
+          "path": "scripts/restore.sh",
+          "symbol": "pg_restore --no-comments --exit-on-error --dbname \"${DATABASE_URL}\" \"$BACKUP_FILE\" </dev/null"
         }
       ],
       "stamp": "S-01",
@@ -274,8 +270,8 @@
       "id": "C-002",
       "page": "index.html",
       "location": "Operations route, \"Upgrade\" section, paragraph after \"EVERY MIGRATION MUST BE READABLE BY THE PREVIOUS VERSION\"",
-      "claim": "Migrations are numbered SQL files applied in journal order by pnpm db:migrate (drizzle-kit migrate), with no down step: 100 forward .sql files under src/db/migrations, ordered by meta/_journal.json, no down file, and no rollback script in package.json.",
-      "quote": "there is no down step: 100 forward",
+      "claim": "Migrations are numbered SQL files applied in journal order by pnpm db:migrate (drizzle-kit migrate), with no down step: 102 forward .sql files under src/db/migrations, ordered by meta/_journal.json, no down file, and no rollback script in package.json.",
+      "quote": "there is no down step: 102 forward",
       "evidence": [
         {
           "path": "package.json",
@@ -283,11 +279,11 @@
         },
         {
           "path": "src/db/migrations/meta/_journal.json",
-          "symbol": "\"tag\": \"0099_retire_backup_corr048_paragraph_content\","
+          "symbol": "\"tag\": \"0101_tenant_form_notice_recipients\","
         }
       ],
       "stamp": "S-02",
-      "result": "open",
+      "result": "changed",
       "absent": [
         {
           "path": "package.json",
@@ -298,9 +294,10 @@
         {
           "path": "src/db/migrations",
           "suffix": ".sql",
-          "n": 100
+          "n": 102
         }
-      ]
+      ],
+      "note": "CHANGED: was \"there is no down step: 100 forward\"; now \"there is no down step: 102 forward\" (forqsite added 0100_contact_submissions_page_forms and 0101_tenant_form_notice_recipients; there are still no down files)."
     },
     {
       "id": "C-003",
@@ -337,12 +334,20 @@
       "id": "C-004",
       "page": "index.html",
       "location": "Operations route, \"Upgrade\" section, under \"A MISSED MIGRATION DOES NOT STOP A START\"",
-      "claim": "prestart runs two migration checks and both always exit 0: the table check prints a [WARN] line and compares only tables that migrations create, so a missed column-adding migration passes it silently; the advisory ledger check reports each journal migration with no applied-ledger record as an unrecorded finding; both checks' log lines contain check-migration.",
-      "quote": "runs two migration checks, and both always exit 0",
+      "claim": "Neither forqsite migration check runs at start: a direct pnpm start runs neither, because forqsite removed the start hook that was meant to run them (pnpm does not run pre and post scripts by default, so it never ran), and nothing blocks start over a migration finding. Both checks are run by hand: pnpm db:check-migration-hashes compares the journal, the files on disk and the applied ledger and exits 1 on a finding not already allowed; pnpm db:check-migrations prints a [WARN] line for a missing table, compares only tables that migrations create, and always exits 0.",
+      "quote": "runs neither migration check, and nothing blocks start over it",
       "evidence": [
         {
+          "path": "docs/operator-runbook.md",
+          "symbol": "a direct `pnpm start` runs neither migration check, and nothing blocks start over it"
+        },
+        {
           "path": "package.json",
-          "symbol": "\"prestart\": \"dotenv -e .env.local -- tsx scripts/check-migrations.ts;"
+          "symbol": "\"db:check-migration-hashes\": \"dotenv -e .env.local -- tsx scripts/check-migration-hashes.ts\","
+        },
+        {
+          "path": "package.json",
+          "symbol": "\"db:check-migrations\": \"dotenv -e .env.local -- tsx scripts/check-migrations.ts\","
         },
         {
           "path": "scripts/check-migrations.ts",
@@ -357,16 +362,8 @@
           "symbol": "[WARN] check-migrations:"
         },
         {
-          "path": "package.json",
-          "symbol": "tsx scripts/check-migration-hashes.ts --advisory\""
-        },
-        {
           "path": "scripts/check-migration-hashes.ts",
-          "symbol": "`--advisory` (used only by `prestart`) always"
-        },
-        {
-          "path": "scripts/check-migration-hashes.ts",
-          "symbol": "exits 0 after printing — RBAC-026 E12: a bookkeeping fact must not block `pnpm start`."
+          "symbol": "1 when any finding is unsuppressed."
         },
         {
           "path": "scripts/check-migration-hashes.ts",
@@ -378,7 +375,14 @@
         }
       ],
       "stamp": "S-02",
-      "result": "open"
+      "result": "changed",
+      "absent": [
+        {
+          "path": "package.json",
+          "symbol": "prestart"
+        }
+      ],
+      "note": "CHANGED: was \"runs two migration checks, and both always exit 0\" (the start hook that ran them); now \"runs neither migration check, and nothing blocks start over it\"."
     },
     {
       "id": "C-005",
@@ -591,8 +595,8 @@
       "id": "C-014",
       "page": "index.html",
       "location": "Operations route, \"Provider packs (condensed)\" section, under \"WHEN THE BUILD DID NOT INCLUDE THE PACK\"",
-      "claim": "A declared pack whose client component is missing from the generated registry is rejected on its own while every other provider keeps serving, and /api/health checks only the database and object storage, never the provider registry.",
-      "quote": "never consults the provider registry",
+      "claim": "A declared pack whose client component is missing from the generated registry is rejected on its own while every other provider keeps serving, and /api/health checks the database and object storage, then loads the providers, and reports a rejected pack as degraded in a 200 body rather than a 503.",
+      "quote": "then loads the providers, and reports a rejected pack as",
       "evidence": [
         {
           "path": "src/services/block-registry/loader.ts",
@@ -609,10 +613,19 @@
         {
           "path": "src/app/api/health/route.ts",
           "symbol": "await client.bucketExists(bucket)"
+        },
+        {
+          "path": "src/app/api/health/route.ts",
+          "symbol": "await loadProviders()"
+        },
+        {
+          "path": "src/app/api/health/route.ts",
+          "symbol": "return Response.json({ ok: true, degraded: true, rejectedPacks }, { status: 200 })"
         }
       ],
       "stamp": "S-03",
-      "result": "open"
+      "result": "changed",
+      "note": "CHANGED: was \"never consults the provider registry\"; now \"then loads the providers, and reports a rejected pack as\" degraded in a 200 body."
     },
     {
       "id": "C-015",
@@ -871,7 +884,7 @@
       "evidence": [
         {
           "path": "scripts/backup.sh",
-          "symbol": "pg_dump \"${DATABASE_URL}\" | gzip > \"$DUMP_FILE\""
+          "symbol": "pg_dump --format=custom --file \"$TMP_FILE\" \"${DATABASE_URL}\""
         },
         {
           "path": "scripts/backup.sh",
@@ -1052,10 +1065,6 @@
           "symbol": "set +x  # suppress tracing during password-sensitive commands"
         },
         {
-          "path": "scripts/backup.sh",
-          "symbol": "set -x"
-        },
-        {
           "path": "scripts/restore.sh",
           "symbol": "set +x"
         }
@@ -1065,6 +1074,10 @@
       "absent": [
         {
           "path": "scripts/restore.sh",
+          "symbol": "set -x"
+        },
+        {
+          "path": "scripts/backup.sh",
           "symbol": "set -x"
         }
       ],
@@ -1182,11 +1195,11 @@
       "evidence": [
         {
           "path": "scripts/backup.sh",
-          "symbol": "the password must NOT appear on the command line"
+          "symbol": "The password never appears on a command line"
         },
         {
           "path": "scripts/backup.sh",
-          "symbol": "pg_dump \"${DATABASE_URL}\" | gzip > \"$DUMP_FILE\""
+          "symbol": "pg_dump --format=custom --file \"$TMP_FILE\" \"${DATABASE_URL}\""
         },
         {
           "path": "scripts/restore.sh",
@@ -1194,7 +1207,7 @@
         },
         {
           "path": "scripts/restore.sh",
-          "symbol": "gunzip -c \"$BACKUP_FILE\" | psql -X -v ON_ERROR_STOP=1 \"${DATABASE_URL}\""
+          "symbol": "pg_restore --no-comments --exit-on-error --dbname \"${DATABASE_URL}\" \"$BACKUP_FILE\" </dev/null"
         },
         {
           "path": "scripts/restore.sh",
@@ -1207,9 +1220,9 @@
     {
       "id": "C-039",
       "page": "index.html",
-      "location": "Operations route, \"Upgrade\" section, the six-command block under the section's opening paragraph",
-      "claim": "An upgrade is forqsite's documented single-instance sequence: git pull, a dependency install, pnpm db:migrate, pnpm build, then a restart of the app and its scheduler, which costs about 10–20 seconds of downtime; the install is frozen to the lockfile, as forqsite's own first-run install is.",
-      "quote": "pnpm install --frozen-lockfile\npnpm db:migrate\npnpm build",
+      "location": "Operations route, \"Upgrade\" section, the seven-command block under the section's opening paragraph",
+      "claim": "An upgrade is forqsite's documented single-instance sequence: git pull, a dependency install, pnpm db:migrate, pnpm build, then a restart of the app and its scheduler, which costs about 10–20 seconds of downtime; the install is frozen to the lockfile, as forqsite's own first-run install is. This site adds pnpm db:check-migration-hashes after pnpm db:migrate, which forqsite's own sequence does not list, because nothing checks migrations at start.",
+      "quote": "pnpm install --frozen-lockfile\npnpm db:migrate\npnpm db:check-migration-hashes",
       "evidence": [
         {
           "path": "docs/operator-runbook.md",
@@ -1233,6 +1246,10 @@
         },
         {
           "path": "package.json",
+          "symbol": "\"db:check-migration-hashes\": \"dotenv -e .env.local -- tsx scripts/check-migration-hashes.ts\","
+        },
+        {
+          "path": "package.json",
           "symbol": "\"build\": \"dotenv -e .env.local -- next build\","
         },
         {
@@ -1241,8 +1258,8 @@
         }
       ],
       "stamp": "S-02",
-      "result": "open",
-      "note": "Verified at forqsite commit 1fda3228 on 2026-09-30, when this block was brought under the section's stamp; that stamp then printed 2026-09-24, the date the claims it already covered were verified. The block departs from the runbook's section 12.1 where this site makes its own choice, not a forqsite claim: it restarts this site's systemd units, named on the Process supervision route, where the runbook writes pm2 restart forqsite or your process manager, and it installs with --frozen-lockfile, as forqsite's first-run script does, where the runbook writes pnpm install. The cd path is this site's install location from the Install sequence route."
+      "result": "changed",
+      "note": "CHANGED: was the block \"pnpm install --frozen-lockfile\\npnpm db:migrate\\npnpm build\"; now \"pnpm db:check-migration-hashes\" follows \"pnpm db:migrate\" in a seven-command block, this site's addition. Verified at forqsite commit 1fda3228 on 2026-09-30, when this block was brought under the section's stamp; that stamp then printed 2026-09-24, the date the claims it already covered were verified. The block departs from the runbook's section 12.1 where this site makes its own choice, not a forqsite claim: it restarts this site's systemd units, named on the Process supervision route, where the runbook writes pm2 restart forqsite or your process manager, and it installs with --frozen-lockfile, as forqsite's first-run script does, where the runbook writes pnpm install. The cd path is this site's install location from the Install sequence route."
     },
     {
       "id": "C-040",
