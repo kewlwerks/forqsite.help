@@ -107,6 +107,18 @@
           "symbol": "curl http://localhost:3000/api/health"
         },
         {
+          "path": "docs/operator-runbook.md",
+          "symbol": "`pnpm start` wraps `next start -H 0.0.0.0 -p 6020` — the application listens on port 6020, not"
+        },
+        {
+          "path": "Dockerfile",
+          "symbol": "CMD [\"sh\", \"-c\", \"node_modules/.bin/next start -H 0.0.0.0 -p ${PORT:-3000}\"]"
+        },
+        {
+          "path": "scripts/backup.sh",
+          "symbol": "pg_dump --format=custom --file \"$TMP_FILE\" \"${DATABASE_URL}\""
+        },
+        {
           "path": "scripts/backup.sh",
           "symbol": "mc mirror \"$DEST\" \"$BACKUP_S3_TARGET\""
         },
@@ -141,14 +153,6 @@
         {
           "path": "docs/block-provider-spec.md",
           "symbol": "`render` falls through to its null-or-default path. Nothing rewrites stored data. Renaming a"
-        },
-        {
-          "path": "scripts/backup.sh",
-          "symbol": "set +x  # suppress tracing during password-sensitive commands"
-        },
-        {
-          "path": "scripts/restore.sh",
-          "symbol": "set +x"
         },
         {
           "path": "docs/first-run.md",
@@ -208,15 +212,11 @@
         },
         {
           "path": ".env.local.example",
+          "symbol": "# TEST_DATABASE_URL=postgresql://forqsite:changeme@127.0.0.1:5432/forqsite_test"
+        },
+        {
+          "path": ".env.local.example",
           "symbol": "FORQSITE_CREDENTIALS_ENCRYPTION_KEY="
-        },
-        {
-          "path": "scripts/restore.sh",
-          "symbol": "IDENTITY_ROW=\"$(psql -X -At -v ON_ERROR_STOP=1 \"${DATABASE_URL}\" -c \"SELECT current_database(), inet_server_addr(), inet_server_port()\" </dev/null)\""
-        },
-        {
-          "path": "scripts/restore.sh",
-          "symbol": "psql -X -v ON_ERROR_STOP=1 \"${DATABASE_URL}\" -c \""
         },
         {
           "path": "src/app/platform-admin/block-providers/install/page.tsx",
@@ -243,24 +243,48 @@
           "symbol": "**Three live documents state this install/pin sequence, and changing one obliges you to change all"
         },
         {
-          "path": "docs/operator-runbook.md",
-          "symbol": "`pnpm start` wraps `next start -H 0.0.0.0 -p 6020` — the application listens on port 6020, not"
-        },
-        {
-          "path": "Dockerfile",
-          "symbol": "CMD [\"sh\", \"-c\", \"node_modules/.bin/next start -H 0.0.0.0 -p ${PORT:-3000}\"]"
-        },
-        {
-          "path": "scripts/backup.sh",
-          "symbol": "pg_dump --format=custom --file \"$TMP_FILE\" \"${DATABASE_URL}\""
-        },
-        {
-          "path": "scripts/backup.sh",
-          "symbol": "The password never appears on a command line"
+          "path": "scripts/restore.sh",
+          "symbol": "if ! pg_restore --list \"$BACKUP_FILE\" >/dev/null; then"
         },
         {
           "path": "scripts/restore.sh",
-          "symbol": "pg_restore --no-comments --exit-on-error --dbname \"${DATABASE_URL}\" \"$BACKUP_FILE\" </dev/null"
+          "symbol": "echo \"gzip-compressed plain dumps (.sql.gz) are not supported.\""
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "file it cannot read. A gzip-compressed plain dump (`.sql.gz`, the format `scripts/backup.sh`"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "Ring steps run the same check around a migrate;"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "a direct `pnpm start` runs neither migration check, and nothing blocks start over it"
+        },
+        {
+          "path": "package.json",
+          "symbol": "\"db:check-migration-hashes\": \"dotenv -e .env.local -- tsx scripts/check-migration-hashes.ts\","
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "A partner is never given an edge IP address."
+        },
+        {
+          "path": "docs/configuration.md",
+          "symbol": "Apex domains require an A record pointing to an IP address."
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "The content doctor is a read-only Platform Admin page."
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "| `UNUSED_KEYS` | the schema would drop keys the row holds"
+        },
+        {
+          "path": "docs/architecture.md",
+          "symbol": "each pointer with its stored value, with \"Remove now\" (`removeUnusedPointers`, an ordinary edit the"
         }
       ],
       "stamp": "S-01",
@@ -965,7 +989,7 @@
       "id": "C-029",
       "page": "gap-handoff.html",
       "location": "GAP-012 entry, problem",
-      "claim": "A pack upgrade that renames a field key does not rewrite block data already stored, so the page silently shows the default in place of stored content.",
+      "claim": "A pack upgrade that renames a field key does not rewrite block data already stored, so the page shows the default in place of stored content.",
       "quote": "A pack upgrade that renames a field key does not rewrite block data already stored.",
       "evidence": [
         {
@@ -983,7 +1007,7 @@
     {
       "id": "C-030",
       "page": "gap-handoff.html",
-      "location": "GAP-012 entry, EVIDENCE row docs/block-provider-spec.md:431",
+      "location": "GAP-012 entry, EVIDENCE row docs/block-provider-spec.md:667",
       "claim": "forqsite's provider specification states that field key renames are not migrated and assigns the rewrite to the operator.",
       "quote": "states that field key renames are not migrated",
       "evidence": [
@@ -1002,7 +1026,7 @@
     {
       "id": "C-031",
       "page": "gap-handoff.html",
-      "location": "GAP-012 entry, EVIDENCE row src/components/editor/BlockEditor.tsx:2013",
+      "location": "GAP-012 entry, EVIDENCE row src/components/editor/BlockEditor.tsx:2967",
       "claim": "Each editor field reads its value by field key from the stored block data, so a key the stored row lacks renders empty with no notice.",
       "quote": "each editor field reads data[field.key]",
       "evidence": [
@@ -1017,7 +1041,7 @@
     {
       "id": "C-032",
       "page": "gap-handoff.html",
-      "location": "GAP-012 entry, EVIDENCE row src/block-providers/core/index.ts:151",
+      "location": "GAP-012 entry, EVIDENCE row src/block-providers/core/index.ts:166",
       "claim": "The shipped core render path substitutes a literal default for a missing key.",
       "quote": "the shipped render path substitutes a literal default for a missing key",
       "evidence": [
@@ -1032,9 +1056,9 @@
     {
       "id": "C-033",
       "page": "gap-handoff.html",
-      "location": "GAP-012 entry, EVIDENCE row src/services/block-registry/index.ts:329-370",
-      "claim": "The save path's only validation accepts an absent optional key, and dataSchema.parse strips the leftover old key, so the next save deletes the old value.",
-      "quote": "the only validation on the save path",
+      "location": "GAP-012 entry, EVIDENCE row src/services/block-registry/index.ts:558, 697-701, 747-752",
+      "claim": "A block the author leaves untouched is kept unparsed, so its old key survives; only a block the author edits is parsed again, and the keys that parse drops are reported; a save that carries no stored rows still parses every block.",
+      "quote": "a block the author leaves untouched is kept unparsed",
       "evidence": [
         {
           "path": "src/services/block-registry/index.ts",
@@ -1043,10 +1067,19 @@
         {
           "path": "src/services/block-registry/index.ts",
           "symbol": "const parsed = definition.dataSchema.parse(strippedData ?? {})"
+        },
+        {
+          "path": "src/services/block-registry/index.ts",
+          "symbol": "// Rule (a) — the input is its stored row as it was: written as the server's own row, unparsed,"
+        },
+        {
+          "path": "src/services/block-registry/index.ts",
+          "symbol": "emit(parsed.data, 'written', parsed.dropped)"
         }
       ],
       "stamp": "S-06",
-      "result": "open"
+      "result": "changed",
+      "note": "CHANGED: was \"the only validation on the save path\"; now \"a block the author leaves untouched is kept unparsed\". At forqsite commit cp-PM124-main the resolved save path keeps a row the author did not change as stored (index.ts:697-701) and parses only an edited block, reporting the keys dropped (:747-752); only a save that carries no stored rows still parses every block (:558), so the old key is lost on the next edit of that block, not on the next save of the page."
     },
     {
       "id": "C-034",
@@ -1078,39 +1111,6 @@
       ],
       "stamp": "S-06",
       "result": "open"
-    },
-    {
-      "id": "C-035",
-      "page": "gap-handoff.html",
-      "location": "GAP-009 entry, problem and evidence",
-      "claim": "backup.sh runs set +x around its credential-bearing pg_dump and then set -x, turning tracing on for the rest of the script; restore.sh no longer re-enables tracing.",
-      "quote": "backup.sh runs set +x around its credential-bearing pg_dump, then set -x",
-      "evidence": [
-        {
-          "path": "scripts/backup.sh",
-          "symbol": "set +x  # suppress tracing during password-sensitive commands"
-        },
-        {
-          "path": "scripts/restore.sh",
-          "symbol": "set +x"
-        }
-      ],
-      "stamp": "S-07",
-      "result": "open",
-      "absent": [
-        {
-          "path": "scripts/restore.sh",
-          "symbol": "set -x"
-        },
-        {
-          "path": "scripts/backup.sh",
-          "symbol": "set -x"
-        }
-      ],
-      "closed_by": {
-        "commit": "1ab2405c377ef23b44238aecb2ff80d7f5f444da",
-        "path": "scripts/restore.sh"
-      }
     },
     {
       "id": "C-036",
@@ -1177,8 +1177,8 @@
       "id": "C-037",
       "page": "gap-handoff.html",
       "location": "GAP-013 entry, problem and evidence",
-      "claim": "The runbook's backup and restore blocks extract DATABASE_URL with an unanchored grep; against .env.local.example, which forqsite's install copies to .env.local, it returns four lines, while the key extraction in the same block matches one line.",
-      "quote": "against that file the line returns four lines",
+      "claim": "The runbook's backup and restore blocks extract DATABASE_URL with an unanchored grep; against .env.local.example, which forqsite's install copies to .env.local, it returns nine lines, while the key extraction in the same block matches one line.",
+      "quote": "against that file the line returns nine lines",
       "evidence": [
         {
           "path": "docs/operator-runbook.md",
@@ -1202,6 +1202,10 @@
         },
         {
           "path": ".env.local.example",
+          "symbol": "# TEST_DATABASE_URL=postgresql://forqsite:changeme@127.0.0.1:5432/forqsite_test"
+        },
+        {
+          "path": ".env.local.example",
           "symbol": "FORQSITE_CREDENTIALS_ENCRYPTION_KEY="
         },
         {
@@ -1210,38 +1214,8 @@
         }
       ],
       "stamp": "S-07",
-      "result": "open"
-    },
-    {
-      "id": "C-038",
-      "page": "gap-handoff.html",
-      "location": "GAP-014 entry, problem and evidence",
-      "claim": "backup.sh's header says the password must not appear on the command line, yet backup.sh passes DATABASE_URL, password included, to pg_dump as an argument and restore.sh passes it to each of its three psql calls.",
-      "quote": "every one of those commands receives the password as an argument",
-      "evidence": [
-        {
-          "path": "scripts/backup.sh",
-          "symbol": "The password never appears on a command line"
-        },
-        {
-          "path": "scripts/backup.sh",
-          "symbol": "pg_dump --format=custom --file \"$TMP_FILE\" \"${DATABASE_URL}\""
-        },
-        {
-          "path": "scripts/restore.sh",
-          "symbol": "IDENTITY_ROW=\"$(psql -X -At -v ON_ERROR_STOP=1 \"${DATABASE_URL}\" -c \"SELECT current_database(), inet_server_addr(), inet_server_port()\" </dev/null)\""
-        },
-        {
-          "path": "scripts/restore.sh",
-          "symbol": "pg_restore --no-comments --exit-on-error --dbname \"${DATABASE_URL}\" \"$BACKUP_FILE\" </dev/null"
-        },
-        {
-          "path": "scripts/restore.sh",
-          "symbol": "psql -X -v ON_ERROR_STOP=1 \"${DATABASE_URL}\" -c \""
-        }
-      ],
-      "stamp": "S-07",
-      "result": "open"
+      "result": "changed",
+      "note": "CHANGED: was \"against that file the line returns four lines\"; now \"against that file the line returns nine lines\". At forqsite commit cp-PM124-main the unanchored grep matches nine lines of .env.local.example (lines 6, 9, 13, 33, 43, 68, 70, 74 and 81), the added ones being comment lines about TEST_DATABASE_URL, one of them a commented-out URL."
     },
     {
       "id": "C-039",
@@ -1455,6 +1429,116 @@
       "stamp": "S-07",
       "result": "added",
       "note": "ADDED: verified at the release commit on 2026-10-05."
+    },
+    {
+      "id": "C-045",
+      "page": "gap-handoff.html",
+      "location": "GAP-016 entry, problem and evidence",
+      "claim": "restore.sh refuses a gzip-compressed plain dump (.sql.gz) written before forqsite's custom-format change, because pg_restore --list cannot read it, and forqsite documents the refusal but no route for restoring such a dump.",
+      "quote": "restore.sh refuses every one of them",
+      "evidence": [
+        {
+          "path": "scripts/restore.sh",
+          "symbol": "if ! pg_restore --list \"$BACKUP_FILE\" >/dev/null; then"
+        },
+        {
+          "path": "scripts/restore.sh",
+          "symbol": "echo \"gzip-compressed plain dumps (.sql.gz) are not supported.\""
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "file it cannot read. A gzip-compressed plain dump (`.sql.gz`, the format `scripts/backup.sh`"
+        }
+      ],
+      "stamp": "S-07",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19.",
+      "absent": [
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "gunzip"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "zcat"
+        }
+      ]
+    },
+    {
+      "id": "C-046",
+      "page": "gap-handoff.html",
+      "location": "GAP-017 entry, problem and evidence",
+      "claim": "On a single-instance install nothing runs pnpm db:check-migration-hashes: a direct pnpm start runs neither migration check, the runbook's single-instance upgrade sequence does not include it, and only forqsite's ring steps run it, around a migrate.",
+      "quote": "nothing runs pnpm db:check-migration-hashes unless the operator does",
+      "evidence": [
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "Ring steps run the same check around a migrate;"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "a direct `pnpm start` runs neither migration check, and nothing blocks start over it"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "pm2 restart forqsite   # or your process manager"
+        },
+        {
+          "path": "package.json",
+          "symbol": "\"db:check-migration-hashes\": \"dotenv -e .env.local -- tsx scripts/check-migration-hashes.ts\","
+        },
+        {
+          "path": "package.json",
+          "symbol": "\"start\": \"dotenv -e .env.local -- next start -H 0.0.0.0 -p 6020\","
+        }
+      ],
+      "stamp": "S-07",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+    },
+    {
+      "id": "C-047",
+      "page": "gap-handoff.html",
+      "location": "GAP-010 entry, problem and evidence (custom-domain DNS)",
+      "claim": "forqsite's operator runbook says a partner is never given an edge IP address and points a custom domain at the managed hostname, while docs/configuration.md still describes CUSTOM_DOMAIN_DNS_TARGET as the public IP address an apex domain needs an A record for.",
+      "quote": "a partner is never given an edge IP address",
+      "evidence": [
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "A partner is never given an edge IP address."
+        },
+        {
+          "path": "docs/configuration.md",
+          "symbol": "Apex domains require an A record pointing to an IP address."
+        }
+      ],
+      "stamp": "S-07",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+    },
+    {
+      "id": "C-048",
+      "page": "gap-handoff.html",
+      "location": "GAP-012 entry, problem",
+      "claim": "The content doctor, a read-only platform-admin page, reports stored block rows that hold keys their block type's schema would drop (the UNUSED_KEYS class), and the editor lists the keys a row holds that its type does not declare, with their stored values.",
+      "quote": "the read-only content doctor lists the row under an UNUSED_KEYS class",
+      "evidence": [
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "The content doctor is a read-only Platform Admin page."
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "| `UNUSED_KEYS` | the schema would drop keys the row holds"
+        },
+        {
+          "path": "docs/architecture.md",
+          "symbol": "each pointer with its stored value, with \"Remove now\" (`removeUnusedPointers`, an ordinary edit the"
+        }
+      ],
+      "stamp": "S-07",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
     }
   ],
   "closed": [
@@ -1516,10 +1600,76 @@
         },
         {
           "path": "docs/deployment/forqsite.caddy.example",
-          "symbol": "reverse_proxy forqsite_a:3000 forqsite_b:3000 {"
+          "symbol": "reverse_proxy forqsite@@FORQSITE_RING@@_a:3000 forqsite@@FORQSITE_RING@@_b:3000 {"
         }
       ],
-      "note": "Closed, superseded. The problem this gap described no longer exists, because forqsite took the opposite approach: it made Docker a production path rather than rescoping it to development. b2f0712d added the Dockerfile that builds forqsite's one production image; f316120f deleted the root docker-compose.yml and docs/deployment/Caddyfile.example, rewrote docs/deployment/docker-compose.rolling.yml to run that image by digest with no build step, and made scripts/rolling-restart.sh take the compose file as an argument. The fix this site proposed, compose rescoped to development dependencies and a systemd rolling pair, was not done, and its done-when tests were never met. Verified at forqsite commit afed86a7 (cp-PM107-main)."
+      "note": "Closed, superseded. The problem this gap described no longer exists, because forqsite took the opposite approach: it made Docker a production path rather than rescoping it to development. b2f0712d added the Dockerfile that builds forqsite's one production image; f316120f deleted the root docker-compose.yml and docs/deployment/Caddyfile.example, rewrote docs/deployment/docker-compose.rolling.yml to run that image by digest with no build step, and made scripts/rolling-restart.sh take the compose file as an argument. The fix this site proposed, compose rescoped to development dependencies and a systemd rolling pair, was not done, and its done-when tests were never met. Verified at forqsite commit afed86a7 (cp-PM107-main). The Caddy example is now a template that scripts/render-ring-caddy.sh renders (7345664855b882ea8a99122019412fdc9aaa95d7), so its upstream line carries a ring placeholder; checked again at cp-PM124-main."
+    },
+    {
+      "id": "C-035",
+      "gap": "GAP-009",
+      "claim": "backup.sh runs set +x around its credential-bearing pg_dump and then set -x, turning tracing on for the rest of the script; restore.sh no longer re-enables tracing.",
+      "closed_by": {
+        "commit": "139a8ba716880bfb78fc8d64433f6bc697577b43",
+        "path": "scripts/backup.sh"
+      },
+      "evidence": [
+        {
+          "path": "scripts/backup.sh",
+          "symbol": "pg_dump --format=custom --file \"$TMP_FILE\" \"${DATABASE_URL}\""
+        },
+        {
+          "path": "scripts/backup.sh",
+          "symbol": "mv \"$TMP_FILE\" \"$DUMP_FILE\""
+        },
+        {
+          "path": "scripts/restore.sh",
+          "symbol": "set +x"
+        }
+      ],
+      "absent": [
+        {
+          "path": "scripts/backup.sh",
+          "symbol": "set -x"
+        },
+        {
+          "path": "scripts/restore.sh",
+          "symbol": "set -x"
+        }
+      ],
+      "note": "Closed. backup.sh no longer runs set -x after its pg_dump: 139a8ba7 replaced the gzip pipe and the trailing set -x with a custom-format dump written to a temporary file and renamed into place. restore.sh stopped re-enabling tracing earlier, at 1ab2405c. Neither script contains set -x. Verified at forqsite commit cp-PM124-main."
+    },
+    {
+      "id": "C-038",
+      "gap": "GAP-014",
+      "claim": "backup.sh's header says the password must not appear on the command line, yet backup.sh passes DATABASE_URL, password included, to pg_dump as an argument and restore.sh passes it to each of its three psql calls.",
+      "closed_by": {
+        "commit": "54a683fd3be3b5ad210379330ffb5835cd6def3d",
+        "path": "scripts/backup.sh"
+      },
+      "evidence": [
+        {
+          "path": "scripts/backup.sh",
+          "symbol": "The password never appears on a command line"
+        },
+        {
+          "path": "scripts/backup.sh",
+          "symbol": "export PGPASSWORD"
+        },
+        {
+          "path": "scripts/backup.sh",
+          "symbol": "DATABASE_URL=\"${url_head}@${url_rest}\""
+        },
+        {
+          "path": "scripts/restore.sh",
+          "symbol": "export PGPASSWORD"
+        },
+        {
+          "path": "scripts/restore.sh",
+          "symbol": "DATABASE_URL=\"${url_head}@${url_rest}\""
+        }
+      ],
+      "note": "Closed. 54a683fd made both scripts move a password in DATABASE_URL into PGPASSWORD, percent-decoded, and reassign DATABASE_URL without it before any pg_dump, psql or pg_restore call, so no argument carries the password, as backup.sh's header says. Verified at forqsite commit cp-PM124-main."
     }
   ]
 }
