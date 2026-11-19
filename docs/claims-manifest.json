@@ -388,8 +388,8 @@
       "id": "C-005",
       "page": "index.html",
       "location": "Operations route, \"Provider packs (condensed)\" section, \"Block configuration.\" paragraph",
-      "claim": "Block settings are a jsonb column on the block row; on every save the platform strips undeclared keys and parses the rest against the block type's dataSchema, and a block that does not parse rejects the whole save with an invalid-data error before anything is written.",
-      "quote": "A block whose data does not parse rejects",
+      "claim": "Block settings are a jsonb column on the block row; on every save the platform strips undeclared keys from each block the author changed and parses the rest against the block type's dataSchema, and a block that does not parse is held at its stored state while the rest of the page saves, with a block the author did not change written as stored.",
+      "quote": "A block whose data does not parse is held at its stored state",
       "evidence": [
         {
           "path": "src/db/schema/content.ts",
@@ -400,16 +400,21 @@
           "symbol": "const parsed = definition.dataSchema.parse(strippedData ?? {})"
         },
         {
-          "path": "src/services/block-registry/index.ts",
-          "symbol": "return { ok: false, error: 'invalid_data', detail, blockType: block.type, blockIndex: index }"
+          "path": "docs/block-provider-spec.md",
+          "symbol": "save; a block the author did not change is written as stored. A block your `dataSchema` refuses is"
+        },
+        {
+          "path": "docs/block-provider-spec.md",
+          "symbol": "held at its stored state while the rest of the page saves: the editor shows the schema's own"
         },
         {
           "path": "src/services/block-registry/index.ts",
-          "symbol": " * A parse failure rejects the whole save with `invalid_data` — never a per-block"
+          "symbol": "const hold = (issues: BlockIssue[]) => {"
         }
       ],
       "stamp": "S-03",
-      "result": "open"
+      "result": "changed",
+      "note": "CHANGED: was \"A block whose data does not parse rejects\" the whole save with an invalid-data error; now \"A block whose data does not parse is held at its stored state\" while the rest of the page saves, and only blocks the author changed are validated."
     },
     {
       "id": "C-006",
@@ -446,16 +451,20 @@
       "id": "C-007",
       "page": "index.html",
       "location": "Operations route, \"Provider packs (condensed)\" section, callout \"One place that namespace does not hold.\"",
-      "claim": "Storage and log calls made from a third-party pack's aaac.generate are attributed to the built-in core provider and land in the wrong namespace, and forqsite discloses this in its provider specification.",
+      "claim": "The handle passed to a third-party pack's aaac.generate hook names the built-in core provider as its owner, so storage and log calls land in the core namespace shared with every other pack's generate hook; forqsite lists this as known deviation KD-16 and gives the workaround of prefixing storage keys and log messages with your provider id, and the handle an endpoint handler gets carries the pack's own id.",
       "quote": "One place that namespace does not hold.",
       "evidence": [
         {
-          "path": "docs/block-provider-spec.md",
-          "symbol": "**A third-party generation handle currently attributes its storage and its logs to the"
+          "path": "docs/handoff/known-deviations.md",
+          "symbol": "## KD-16 — The handle given to `aaac.generate` attributes storage and logs to the platform's built-in provider"
         },
         {
-          "path": "docs/block-provider-spec.md",
-          "symbol": "made from your `aaac.generate` land in the wrong namespace. This is a real cross-provider"
+          "path": "docs/handoff/known-deviations.md",
+          "symbol": "- **Way around:** prefix your own storage keys and log messages with your provider id."
+        },
+        {
+          "path": "src/services/adaptive/triggers.ts",
+          "symbol": "providerId: 'core', // block types from core provider; resolve from registry in Story 14.3+"
         }
       ],
       "stamp": "S-03",
@@ -465,7 +474,7 @@
       "id": "C-008",
       "page": "index.html",
       "location": "Operations route, \"Provider packs (condensed)\" section, under \"THE CEILING\"",
-      "claim": "forqsite's provider contract forbids direct database access, and the handle a pack is given carries storage, ai, signals, media, log, getTheme and content reads, with no database route.",
+      "claim": "forqsite's provider contract forbids direct database access, and the handle a pack is given carries storage, ai, signals, media, log, getTheme, content reads and ctx, plus hints on the aaac.generate handle only, with no database route.",
       "quote": "No direct database access",
       "evidence": [
         {
@@ -483,6 +492,14 @@
         {
           "path": "src/services/block-registry/handle.ts",
           "symbol": "log(level: 'info' | 'warn' | 'error', message: string, data?: Record<string, unknown>): void {"
+        },
+        {
+          "path": "docs/block-provider-spec.md",
+          "symbol": "| `ctx` | `{ organisationId, tenantId, pageId?, blockId?, model? }` | Read-only identifiers for the current generation or endpoint call. `model` is the AI model name configured for the organisation, set by the pipeline. |"
+        },
+        {
+          "path": "docs/block-provider-spec.md",
+          "symbol": "| `hints` | `{ description?: string; contentFields?: string[]; generationGuidance?: string }` | Present only on the handle passed to `aaac.generate`. The block type's resolved AI-content hints — see \"Precedence\" above. Absent when the block type declares neither `aaacHints` nor a matching `aaac.hints` entry. `isAiPrimary` never appears here. |"
         }
       ],
       "stamp": "S-03",
@@ -631,30 +648,35 @@
       "id": "C-015",
       "page": "index.html",
       "location": "Operations route, \"Provider packs (condensed)\" section, paragraph after the rejection case",
-      "claim": "The only signal of that rejection is one [block-registry] line in the process log; the platform-admin block-providers page surfaces namespace and predicate rejections, not this class.",
-      "quote": "The only signal is a single line in the process log",
+      "claim": "A pack rejected for a missing client component is not signalled only by one [block-registry] line in the process log: the platform-admin block-providers page lists it with its cause, /api/health names it in rejectedPacks as an id and a cause (namespace, predicate-not-issued, predicate-registry-unavailable or client-registry), and the loader still writes the log line.",
+      "quote": "The log line is not the only signal.",
       "evidence": [
         {
           "path": "src/services/block-registry/loader.ts",
           "symbol": "`[block-registry] Provider \"${provider.id}\" rejected: block type(s) declare a ` +"
         },
         {
-          "path": "src/services/block-registry/loader.ts",
-          "symbol": "export function getLastClientRegistryRejections(): ClientRegistryRejection[] {"
+          "path": "src/app/platform-admin/block-providers/page.tsx",
+          "symbol": "const rejections = getLastLoadRejectionsAll()"
         },
         {
           "path": "src/app/platform-admin/block-providers/page.tsx",
-          "symbol": "const rejections = getLastLoadRejections()"
+          "symbol": "case 'client-registry':"
+        },
+        {
+          "path": "src/app/api/health/route.ts",
+          "symbol": "const rejectedPacks = getLastLoadRejectionsAll().map((r) => ({ id: r.providerId, cause: r.cause }))"
         }
       ],
       "stamp": "S-03",
-      "result": "open"
+      "result": "changed",
+      "note": "CHANGED: was \"The only signal is a single line in the process log naming the pack\" and that the block-providers page does not show this class; now \"The log line is not the only signal.\", with the admin page and /api/health both naming the pack and its cause."
     },
     {
       "id": "C-016",
       "page": "index.html",
       "location": "Operations route, \"Provider packs (condensed)\" section, last paragraph",
-      "claim": "If the manifest names a module the build never registered server-side, the whole load aborts with an error naming the module and telling you to run pnpm generate:registries.",
+      "claim": "If the manifest names a module the build never registered server-side, the whole load aborts with an error naming the module and telling you to run pnpm generate:registries, and /api/health answers 503 with subsystem providers.",
       "quote": "it aborts entirely",
       "evidence": [
         {
@@ -664,6 +686,10 @@
         {
           "path": "src/services/block-registry/loader.ts",
           "symbol": "pnpm generate:registries"
+        },
+        {
+          "path": "src/app/api/health/route.ts",
+          "symbol": "return Response.json({ ok: false, subsystem: 'providers' }, { status: 503 })"
         }
       ],
       "stamp": "S-03",
@@ -1352,7 +1378,7 @@
         },
         {
           "path": "docs/handoff/forqsite-sdk-handover-contract.md",
-          "symbol": "**That step 9 no longer says this**"
+          "symbol": "**`file:` is not an option here, and this is why it is named rather than merely omitted.**"
         }
       ],
       "stamp": "S-03",
