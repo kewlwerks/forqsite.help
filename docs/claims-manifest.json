@@ -505,6 +505,10 @@
           "symbol": "? `This page holds blocks that cannot go into a template."
         },
         {
+          "path": "src/app/actions/pages.ts",
+          "symbol": "could not be validated. No page was created."
+        },
+        {
           "path": "src/services/migration/bundle.ts",
           "symbol": "throw new Error(`Invalid block data:\\n${dataFailures.join('\\n')}`)"
         },
