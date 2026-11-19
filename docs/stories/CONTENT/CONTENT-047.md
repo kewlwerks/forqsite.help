@@ -99,6 +99,20 @@ All references are to forqsite at `cp-PM124-main`.
   and add the row's conditional requirement (when `APP_URL` is https and `MINIO_USE_SSL` is
   not true).
 
+**Carried from CONTENT-045 review (one MEDIUM, two LOWs, 2026-11-19):**
+- MEDIUM. In the Provider packs (condensed) "Block configuration." paragraph and in claim C-005,
+  "On every save" overstates the hold-at-stored behaviour. Only the page-editor saves hold a
+  refused block at its stored state: `savePageBlocksAction`, `saveOrgPageBlocksAction`, and the
+  template create/promote actions, all of which pass a `stored` context. The no-`stored` path
+  (`validateBlockDataAgainstRegistry` in `block-registry/index.ts`) still rejects the whole save
+  with `invalid_data`. That path is reached by `saveBlockAction`, by bundle and content-bundle
+  import, and by a block with no `storedIndex`. Say which saves do which. Re-quote C-005
+  (`changed`) with evidence for both paths.
+- LOW. Boot steps: move "a manifest with no core entry is fatal" out of step 07's per-pack text.
+  The check runs after the per-pack loop (loader:625) and is fatal to the whole load.
+- LOW. The media bullet: make it explicit that the same-organisation resolution applies to
+  render-time resolution, while the handle's `media.getUrl` stays current-tenant-scoped.
+
 Add a manifest claim for each new factual statement that a forqsite change could later
 falsify, and at least one per numbered item:
 - result `added`, a new `C-` id, an `ADDED:` note;
