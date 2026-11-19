@@ -2,7 +2,7 @@
 id: CONTENT-044
 rail: CONTENT
 title: "Self-hoster routes: backup/restore for .dump, remove prestart claims, config and health corrections, clone URL and repository slug"
-status: planned
+status: complete
 phase: "16"
 story_class: content
 auth_gated: false
