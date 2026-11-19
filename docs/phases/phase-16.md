@@ -1,0 +1,108 @@
+---
+era: "001"
+phase_class: production
+---
+
+# forqsite.help — Phase 16: Catch up with forqsite at cp-PM124-main, now that forqsite.com sends readers here
+
+← [Phase 15: Keep the published docs correct: fix reader-facing errors, then release against current forqsite](phase-15.md)
+
+<!-- Phase doc = planning surface only. Story-level detail (acceptance criteria,
+     file paths, implementation guidance, test instructions, codebase recon)
+     belongs in docs/stories/<RAIL>/<ID>.md — not here. -->
+## Goal
+
+forqsite.com now links to this site as its public documentation, so readers arrive here
+first. The site is pinned to forqsite `afed86a7` (`cp-PM107-main`, 2026-10-05). The newest
+checkpoint is `cp-PM124-main` (2026-11-18), 1,168 commits later. Bring every page back in
+line with that checkpoint:
+- correct every claim that went stale or was already wrong;
+- add the new operator-facing features;
+- release the result through `release.sh`.
+
+## State at the start (measured 2026-11-19)
+
+`stale-claims.py --no-commits cp-PM124-main` reports:
+`42 claims: 5 untouched, 28 holds, 9 stale, 0 unverified; 2 closed records: 1 closed, 1 reopened`.
+- **Stale:** C-001, C-002, C-004, C-007, C-015, C-027, C-035, C-038 and C-042.
+- **Reopened:** C-024 (GAP-004). Only its evidence symbol moved: the Caddy example became a
+  rendered template. The gap itself stays closed.
+
+Three read-only sweeps of forqsite at the tag found these further errors on the pages. None of
+them are manifest claims, so the checker cannot see them:
+- **Backup and restore.**
+  - Backups are now custom-format `.dump` files read by `pg_restore`.
+  - The cron prune matches `*.sql.gz`, so it silently never deletes anything.
+  - The restore block's example file is refused.
+- **prestart.** It never ran, because pnpm does not run pre/post scripts, and forqsite has now
+  removed it. Four passages tell readers that `pnpm start` checks migrations.
+- **Config.** The `TRUST_PROXY_CLIENT_IP` default is `false`, not `true`. This was already
+  wrong at the pin.
+- **Custom domains.** Domains are now verified by a TXT token and served with on-demand TLS.
+  The page still describes an IP check.
+- **Health.** The endpoint now consults the provider registry and has a `degraded` state.
+- **SDK.**
+  - The SDK is 5.1.0.
+  - The delivery kit carries 4 tarballs and two more documents.
+  - A block-type collision only warns.
+  - Several per-pack rejections are described as fatal.
+  - A rejected block no longer fails the whole save.
+- **Gaps.** GAP-009 and GAP-014 are closed by forqsite. GAP-012 and GAP-013 need rewriting.
+- **Repository.** forqsite's canonical repository is now `kewlwerks/forqsite`. The stamps,
+  the clone URL and `release.repo` still name `nullvalues/forqsite`. The SDK keeps its
+  `@nullvalues/` npm scope, and that is correct.
+
+Each story spec carries the findings for its own area, with forqsite `file:line` references
+at the tag.
+
+## Scope decision (operator, 2026-11-19)
+
+- **Correct everything and add all the new operator-facing content.**
+  - The new content: on-demand TLS and token domain verification, the public media host,
+    health states, the editor-contract review step and the Known deviations list.
+  - Also: content import, the form inbox and per-site recipients, the content doctor, Google
+    tag, homepage designation and embed providers.
+- **Rename the repository slug to `kewlwerks/forqsite`** in the stamps, the manifest, the
+  clone URL, `README.md` and `docs/brief.md`. Prove with a dry run that `restamp.py` accepts
+  it before releasing.
+- **Keep the existing ruling** that the site documents forqsite's default single-instance,
+  non-Docker install. forqsite's own docs still call that the default
+  (`docs/architecture.md:154-159`). The Docker "ring" path grew a great deal, but it stays a
+  pointer to forqsite's runbook §12.2–12.6, not a route on this site.
+- **Process:** content stories get one spec, a build and a review, with no proving passes
+  (memory: keep a docs site simple). The release runs through the existing `release.sh`.
+- **Public-reader hygiene still applies.** The site names the class of a mechanism, never this
+  operator's deployment of it. forqsite's runbook §16.3 names internal addresses, an edge IP
+  and an infrastructure repository. None of them may be carried onto the site.
+
+## Stories
+
+| ID | Title | Status |
+|----|-------|--------|
+| CONTENT-044 | Self-hoster routes: backup/restore for `.dump`, remove prestart claims, config and health corrections, clone URL and repository slug | planned |
+| CONTENT-045 | Provider lifecycle and SDK: 5.1.0, kit contents, loader and save behaviour, stale claims C-007, C-015 and C-042 | planned |
+| CONTENT-046 | Known gaps: close GAP-009 and GAP-014, rewrite GAP-012 and GAP-013, re-pin GAP-004, and add the gaps the sweep found | planned |
+| CONTENT-047 | New operator-facing content: domains and TLS, media host, health states, editor contract, Known deviations, import, form inbox, content doctor, site settings, embed providers | planned |
+| CONTENT-048 | Release against cp-PM124-main (or the newest checkpoint at run time) | planned |
+
+## Story ordering
+
+CONTENT-044 → 045 → 046 → 047 → 048, strictly in that order. Every story edits the same two
+bundles and the manifest, so they cannot run in parallel. Each content story leaves
+`stale-claims.py` free of `stale` findings and `reopened` records in its own area. CONTENT-048
+starts only from a checker run with 0 stale and 0 reopened.
+
+## Backlog promotions (operator, 2026-11-19: both pulled into CONTENT-044)
+
+- **CER-047** (a non-superuser restore stopping at `COMMENT ON EXTENSION vector`). forqsite now
+  restores as the database owner with `pg_restore --no-comments` (`scripts/restore.sh:20-33,97`).
+  If pulled, CONTENT-044 resolves it by stating the owner requirement and closes the CER.
+- **CER-071** (other libpq variables reaching the restore). `restore.sh` now moves a URL
+  password into `PGPASSWORD` itself, but `PGHOST`, `PGSSLMODE` and the others still pass
+  through. If pulled, CONTENT-044 widens the `unset` line.
+
+## Schema delivery
+
+| Object | Management surface | Exception |
+|---|---|---|
+| none | — | This phase adds no persistent object. |

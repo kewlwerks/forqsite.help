@@ -42,3 +42,4 @@ static site that survives a forqsite outage — and track the dev→prod gap bac
 | 14 | Release from a forqsite checkpoint tag: harden, restamp, release | complete |
 | 15 | Keep the published docs correct: fix reader-facing errors, then release against current forqsite | complete |
 | 14-post1 | Release hardening before the second release | complete |
+| 16 | Catch up with forqsite at cp-PM124-main, now that forqsite.com sends readers here | planned |

@@ -10,7 +10,7 @@ Each phase has a dedicated file in `docs/phases/`.
 - Checkpoint tags follow the same naming: `cp-<PRED>NNN-main`, etc.
 - Omit suffix for projects using sequential integer IDs.
 
-**Next to build:** [Phase 15: Keep the published docs correct: fix reader-facing errors, then release against current forqsite](phase-15.md)
+**Next to build:** [Phase 16: Catch up with forqsite at cp-PM124-main, now that forqsite.com sends readers here](phase-16.md)
 
 | Phase | Title | Status | Deferred from | Link |
 |-------|-------|--------|---------------|------|
@@ -30,12 +30,16 @@ Each phase has a dedicated file in `docs/phases/`.
 | 14 | Release from a forqsite checkpoint tag: harden, restamp, release | complete | — | [phase-14.md](phase-14.md) |
 | 14-post1 | Release hardening before the second release | complete | — | [phase-14-post1.md](phase-14-post1.md) |
 | 15 | Keep the published docs correct: fix reader-facing errors, then release against current forqsite | complete | — | [phase-15.md](phase-15.md) |
+| 16 | Catch up with forqsite at cp-PM124-main, now that forqsite.com sends readers here | planned | — | [phase-16.md](phase-16.md) |
 
 
 ## Backlog promotions
 
 _(List items promoted from the Do Later / Do Much Later backlog — [docs/cer/backlog.md](../cer/backlog.md) —
 into active phases here, with a one-line reason and the target phase.)_
+
+- CER-047 → Phase 16 (CONTENT-044): forqsite now restores as the database owner with `pg_restore --no-comments`.
+- CER-071 → Phase 16 (CONTENT-044): the restore block is being rewritten anyway; widen its `unset` to the libpq variables.
 
 ---
 
