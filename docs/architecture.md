@@ -351,9 +351,9 @@ committed version.
 | `claims[].counts[].path` | string | in use | CONTENT-032 | The directory counted, one level. |
 | `claims[].counts[].suffix` | string | in use | CONTENT-032 | The name suffix counted. |
 | `claims[].counts[].n` | number | in use | CONTENT-032 | The number of names in `git ls-tree --name-only <release> <path>/` that end in `suffix`. `n` also appears in the quote. |
-| `claims[].closed_by` | object | in use | CONTENT-031, CONTENT-036 | Appears on a live claim that is only partly closed. |
-| `claims[].closed_by.commit` | string | in use | CONTENT-031 | A full sha, an ancestor of `release.commit` and not an ancestor of the old stamp's commit. |
-| `claims[].closed_by.path` | string | in use | CONTENT-031 | A path the `closed_by` commit touches. |
+| `claims[].closed_by` | object | retired | CONTENT-031, CONTENT-036, CONTENT-046 | Appears on a live claim that is only partly closed. No live claim carries one since CONTENT-046 moved C-035 (GAP-009) into `closed[]`; the field stays valid for the next partly closed gap. |
+| `claims[].closed_by.commit` | string | retired | CONTENT-031 | A full sha, an ancestor of `release.commit` and not an ancestor of the old stamp's commit. |
+| `claims[].closed_by.path` | string | retired | CONTENT-031 | A path the `closed_by` commit touches. |
 | `closed` | array | in use | CONTENT-031, CONTENT-036, CONTENT-040, CONTENT-042, CONTENT-046 | A closed gap's claims move out of `claims` into this array, and the gap is removed from both pages. |
 | `closed[].id` | string | in use | CONTENT-031 | The claim id. |
 | `closed[].gap` | string | in use | CONTENT-031 | The gap that was closed. |

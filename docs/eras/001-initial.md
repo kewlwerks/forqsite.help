@@ -8,7 +8,7 @@ status: active
 
 Keep forqsite's administrator documentation available and accurate as a zero-dependency
 static site that survives a forqsite outage — and track the dev→prod gap backlog
-(`gap-handoff.html`) as it gets closed upstream in `nullvalues/forqsite`.
+(`gap-handoff.html`) as it gets closed upstream in `kewlwerks/forqsite` (formerly `nullvalues/forqsite`).
 
 ## Rails
 
