@@ -365,7 +365,7 @@ committed version.
 | `closed[].absent` | array | in use | CONTENT-046 | Literals the closed claim says are now gone from forqsite, checked at every release exactly as `claims[].absent` is. A literal's return reopens the gap. First carried by the GAP-009 record (`set -x` in both backup scripts). |
 | `closed[].absent[].path` | string | in use | CONTENT-046 | As `claims[].absent[].path`. |
 | `closed[].absent[].symbol` | string | in use | CONTENT-046 | As `claims[].absent[].symbol`. |
-| `closed[].note` | string | in use | CONTENT-042 | Free text that never names a claim id. It explains a closure the evidence alone does not show, such as a gap closed because forqsite took a different approach than the gap proposed (the note starts `Closed, superseded.`), and names any further commit behind the closure. Neither the checker nor `restamp.py` reads it. |
+| `closed[].note` | string | in use | CONTENT-042 | Free text that never names a claim id. It explains a closure the evidence alone does not show, such as a gap closed because forqsite took a different approach than the gap proposed (the note starts `Closed, superseded.`; an ordinary closure's note starts `Closed.`), and names any further commit behind the closure. Neither the checker nor `restamp.py` reads it. |
 
 ### Values
 

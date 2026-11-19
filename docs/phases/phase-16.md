@@ -133,10 +133,10 @@ starts only from a checker run with 0 stale and 0 reopened.
 
 - **CER-047** (a non-superuser restore stopping at `COMMENT ON EXTENSION vector`). forqsite now
   restores as the database owner with `pg_restore --no-comments` (`scripts/restore.sh:20-33,97`).
-  If pulled, CONTENT-044 resolves it by stating the owner requirement and closes the CER.
+  CONTENT-044 resolved it by stating the owner requirement, and the CER is closed.
 - **CER-071** (other libpq variables reaching the restore). `restore.sh` now moves a URL
   password into `PGPASSWORD` itself, but `PGHOST`, `PGSSLMODE` and the others still pass
-  through. If pulled, CONTENT-044 widens the `unset` line.
+  through. CONTENT-044 widened the `unset` line, and the CER is closed.
 
 ## Schema delivery
 
