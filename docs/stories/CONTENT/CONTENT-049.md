@@ -2,7 +2,7 @@
 id: CONTENT-049
 rail: CONTENT
 title: "Fix CONTENT-047 review findings: valid Caddyfile, TXT caching note, GAP-012 link, C-005 evidence"
-status: planned
+status: complete
 phase: "16"
 story_class: content
 auth_gated: false
