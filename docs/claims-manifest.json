@@ -1,117 +1,117 @@
 {
   "release": {
     "repo": "kewlwerks/forqsite",
-    "commit": "afed86a735c8d171be5ee42ce58fee5b7ea25e37",
-    "committed": "2026-10-05",
-    "pinned": "2026-10-06"
+    "commit": "80ee3f95c839b61445a019bf4e78f4113dbef999",
+    "committed": "2026-11-18",
+    "pinned": "2026-11-19"
   },
   "stamps": [
     {
       "id": "S-01",
       "page": "index.html",
       "location": "Sidebar, under the \"Known gaps →\" link (every route)",
-      "text": "repo: kewlwerks/forqsite@afed86a7<br>verified: 2026-10-06",
-      "commit": "afed86a7",
-      "date": "2026-10-06",
+      "text": "repo: kewlwerks/forqsite@80ee3f95<br>verified: 2026-11-19",
+      "commit": "80ee3f95",
+      "date": "2026-11-19",
       "scope": "The Known gaps callout: the claim that the linked gaps list (gap-handoff.html) is current at this commit."
     },
     {
       "id": "S-02",
       "page": "index.html",
       "location": "Operations (Day-two runbook) route, footer of the \"Upgrade\" section",
-      "text": "verified 2026-10-06 against kewlwerks/forqsite@afed86a7",
-      "commit": "afed86a7",
-      "date": "2026-10-06",
+      "text": "verified 2026-11-19 against kewlwerks/forqsite@80ee3f95",
+      "commit": "80ee3f95",
+      "date": "2026-11-19",
       "scope": "Section footer: the \"Upgrade\" section, back to its h2 heading. Reading taken: the callout above that heading (a pointer to the Backup & recovery route) is navigation, not a claim, and is not covered."
     },
     {
       "id": "S-03",
       "page": "index.html",
       "location": "Operations (Day-two runbook) route, footer of the \"Provider packs (condensed)\" section",
-      "text": "verified 2026-10-06 against kewlwerks/forqsite@afed86a7",
-      "commit": "afed86a7",
-      "date": "2026-10-06",
+      "text": "verified 2026-11-19 against kewlwerks/forqsite@80ee3f95",
+      "commit": "80ee3f95",
+      "date": "2026-11-19",
       "scope": "Section footer: the \"Provider packs (condensed)\" section, back to its h2 heading (the previous stamp closes the Upgrade section)."
     },
     {
       "id": "S-04",
       "page": "index.html",
       "location": "Promoting a change route, footer of the page (after \"Which collapses are safe\")",
-      "text": "verified 2026-10-06 against kewlwerks/forqsite@afed86a7",
-      "commit": "afed86a7",
-      "date": "2026-10-06",
+      "text": "verified 2026-11-19 against kewlwerks/forqsite@80ee3f95",
+      "commit": "80ee3f95",
+      "date": "2026-11-19",
       "scope": "Reading taken: a page footer covering the whole Promoting a change route, not only its last h2 section. It is the only stamp on that route, it sits after the closing paragraph with extra spacing, and the page is one argument whose forqsite facts sit in its earlier sections. Advice to the operator (which environments to collapse) is not a forqsite claim and is not listed."
     },
     {
       "id": "S-05",
       "page": "gap-handoff.html",
       "location": "Intro, third paragraph (the ordering assumption), inline",
-      "text": "Verified 2026-10-06 against <span style=\"font-family:'Geist Mono',monospace; font-size:13px;\">kewlwerks/forqsite@afed86a7</span>",
-      "commit": "afed86a7",
-      "date": "2026-10-06",
+      "text": "Verified 2026-11-19 against <span style=\"font-family:'Geist Mono',monospace; font-size:13px;\">kewlwerks/forqsite@80ee3f95</span>",
+      "commit": "80ee3f95",
+      "date": "2026-11-19",
       "scope": "Inline stamp: its own paragraph, the ordering assumption that production stays non-docker. Reading taken: it does not extend to the TL;DR ordering below it or to the GAP entries, which the footer stamp covers."
     },
     {
       "id": "S-06",
       "page": "gap-handoff.html",
       "location": "GAP-012 entry, last row of the EVIDENCE table",
-      "text": "['kewlwerks/forqsite@afed86a7', 'every line above checked at this commit on 2026-10-06']",
-      "commit": "afed86a7",
-      "date": "2026-10-06",
+      "text": "['kewlwerks/forqsite@80ee3f95', 'every line above checked at this commit on 2026-11-19']",
+      "commit": "80ee3f95",
+      "date": "2026-11-19",
       "scope": "Table-row stamp: the five GAP-012 evidence rows above it. The GAP-012 entry as a whole (its problem statement) is a GAP entry and is covered by the footer stamp."
     },
     {
       "id": "S-07",
       "page": "gap-handoff.html",
       "location": "Page footer, below the last GAP entry",
-      "text": "forqsite known gaps · verified against kewlwerks/forqsite@afed86a7 · 6 october 2026",
-      "commit": "afed86a7",
-      "date": "2026-10-06",
+      "text": "forqsite known gaps · verified against kewlwerks/forqsite@80ee3f95 · 19 november 2026",
+      "commit": "80ee3f95",
+      "date": "2026-11-19",
       "scope": "Page footer: every GAP entry on the page, one claim per entry for its problem statement and evidence rows, except the GAP-012 evidence rows, which carry their own table-row stamp."
     },
     {
       "id": "S-08",
       "page": "index.html",
       "location": "Production install route, footer of the \"Custom domains: verification and on-demand TLS\" section",
-      "text": "verified 2026-10-06 against kewlwerks/forqsite@afed86a7",
-      "commit": "afed86a7",
-      "date": "2026-10-06",
+      "text": "verified 2026-11-19 against kewlwerks/forqsite@80ee3f95",
+      "commit": "80ee3f95",
+      "date": "2026-11-19",
       "scope": "Section footer: the Custom domains section, back to its h2 heading, and the Caddyfile block and the opt-in Docker sentence it explains. Reading taken: the Step 4 Caddyfile's admin and wildcard blocks are the page's earlier install guidance, not claims of this footer."
     },
     {
       "id": "S-09",
       "page": "index.html",
       "location": "Architecture (Production topology) route, footer of the \"Public media host and signed links\" section",
-      "text": "verified 2026-10-06 against kewlwerks/forqsite@afed86a7",
-      "commit": "afed86a7",
-      "date": "2026-10-06",
+      "text": "verified 2026-11-19 against kewlwerks/forqsite@80ee3f95",
+      "commit": "80ee3f95",
+      "date": "2026-11-19",
       "scope": "Section footer: the Public media host and signed links section, back to its h2 heading, and the scheduler row for notifications-drain."
     },
     {
       "id": "S-10",
       "page": "index.html",
       "location": "Operations (Day-two runbook) route, footer of the last section, \"Site settings\"",
-      "text": "verified 2026-10-06 against kewlwerks/forqsite@afed86a7",
-      "commit": "afed86a7",
-      "date": "2026-10-06",
+      "text": "verified 2026-11-19 against kewlwerks/forqsite@80ee3f95",
+      "commit": "80ee3f95",
+      "date": "2026-11-19",
       "scope": "Section footer covering the five sections added after the Incidents table, back to the \"Health states and uptime monitoring\" heading: that section, Content import, Form inbox and per-site notice recipients, Content doctor and Site settings."
     },
     {
       "id": "S-11",
       "page": "index.html",
       "location": "Provider lifecycle route, footer of the page (after the Trust model callout)",
-      "text": "verified 2026-10-06 against kewlwerks/forqsite@afed86a7",
-      "commit": "afed86a7",
-      "date": "2026-10-06",
+      "text": "verified 2026-11-19 against kewlwerks/forqsite@80ee3f95",
+      "commit": "80ee3f95",
+      "date": "2026-11-19",
       "scope": "Reading taken: a page footer covering only the passages this release edited, not the whole route: the editor-contract check under the swap, the Known deviations paragraph and the media bullet under Where a pack comes from, and the boot steps note."
     },
     {
       "id": "S-12",
       "page": "index.html",
       "location": "Backup & recovery route, footer after the restore notes",
-      "text": "verified 2026-10-06 against kewlwerks/forqsite@afed86a7",
-      "commit": "afed86a7",
-      "date": "2026-10-06",
+      "text": "verified 2026-11-19 against kewlwerks/forqsite@80ee3f95",
+      "commit": "80ee3f95",
+      "date": "2026-11-19",
       "scope": "Reading taken: a footer covering only the passages this release edited: the embed list in 4, the password source and the wipe sentence in the restore notes."
     }
   ],
@@ -922,7 +922,7 @@
         }
       ],
       "stamp": "S-05",
-      "result": "changed",
+      "result": "open",
       "absent": [
         {
           "path": "docs/deployment/docker-compose.rolling.yml",
@@ -932,8 +932,7 @@
           "path": "docs/deployment/docker-compose.rolling.yml",
           "symbol": "minio"
         }
-      ],
-      "note": "CHANGED: was \"Ordering assumes production stays non-docker: network Postgres and MinIO, with compose as a dev convenience.\"; now \"Ordering assumes you run forqsite's default single-instance install, not docker: network Postgres and MinIO, with the app and scheduler under a process supervisor.\" The non-docker premise is this page's own; no file in the forqsite repository designates production as non-docker. At forqsite commit afed86a7 (cp-PM107-main) the old wording no longer held: the root docker-compose.yml is gone, and a Dockerfile builds the one production image that forqsite's opt-in rolling pair runs (b2f0712d, f316120f), so compose is no longer a dev convenience. What the page now assumes holds there: architecture.md keeps single-instance installs the default and the rolling restart opt-in, the runbook's single-instance upgrade is a checkout restarted by a process manager, and Postgres and MinIO are network services that the rolling compose file does not declare."
+      ]
     },
     {
       "id": "C-023",
@@ -1003,8 +1002,7 @@
         }
       ],
       "stamp": "S-07",
-      "result": "changed",
-      "note": "CHANGED: was \"reverse_proxy * forqsite_a:3000 forqsite_b:3000\"; now \"but docs/first-run.md still says 3000\". At forqsite commit afed86a7 (cp-PM107-main) docs/deployment/Caddyfile.example no longer exists, the runbook states 6020 for a checkout and 3000 for the Docker image (§2.7), and the rolling compose file and the edge Caddy site file agree on 3000 inside the container. first-run.md is the remaining drift, and only the image reads PORT."
+      "result": "open"
     },
     {
       "id": "C-027",
@@ -1508,8 +1506,7 @@
         }
       ],
       "stamp": "S-07",
-      "result": "added",
-      "note": "ADDED: verified at the release commit on 2026-10-05."
+      "result": "open"
     },
     {
       "id": "C-045",
