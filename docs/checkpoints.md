@@ -504,4 +504,66 @@ result             ok — served bytes match the ref for all 2 bundles
 
 ---
 
+## cp-16
+
+**Phase:** 16 — Catch up with forqsite at cp-PM124-main, now that forqsite.com sends readers here
+**Tag command:** `git tag cp-16 && git push origin main --tags`
+
+**Release commit:** `kewlwerks/forqsite@80ee3f95c839…` (`cp-PM124-main`), pinned on
+2026-11-19 by the attended release `rel-80ee3f95` (release commit `b5ff459`). The repository
+slug moved from `nullvalues/forqsite` to `kewlwerks/forqsite` in this phase. The SDK keeps its
+`@nullvalues/` npm scope.
+
+**Scope (operator, 2026-11-19).** The operator chose to correct everything and add all the new
+operator-facing content, to rename the slug, and to keep the single-instance non-Docker
+default. CER-047 and CER-071 were pulled into CONTENT-044.
+
+**Acceptance.** All 6 stories are complete, each passing review on its first attempt.
+- **CONTENT-044:**
+  - backup and restore for `.dump`, with the cron prune fixed;
+  - prestart claims removed;
+  - config and health corrections;
+  - the slug rename.
+- **CONTENT-045:** SDK 5.1.0, the kit contents, loader and save behaviour, and claims C-007,
+  C-015 and C-042.
+- **CONTENT-046:**
+  - closed GAP-009 and GAP-014;
+  - rewrote GAP-012 and GAP-013;
+  - re-pinned GAP-004;
+  - added GAP-016 and GAP-017;
+  - folded forqsite's custom-domain DNS contradiction into GAP-010.
+- **CONTENT-047:** the ten new sections, plus the review findings carried forward from 044 and
+  045.
+- **CONTENT-049** was added from the 047 review. The Step 4 Caddyfile failed `caddy validate`
+  on a one-line `tls` block that predates this phase. The story also removed a
+  deployment-specific DNS figure, added the GAP-012 link and widened C-005's evidence.
+- **CONTENT-048:** the release, run by the operator with `--yes`.
+
+**Gates:**
+- security PASS (opus). Three LOW findings, none introduced by this phase, are filed:
+  - CER-072 and CER-073 in Do Later;
+  - CER-074 in Do Much Later.
+- intent ALIGNED. Its one LOW finding (two claim-count measurements) was clarified in the phase
+  doc.
+- docs PASS on the third run. The earlier runs failed on schema-table currency: missing
+  `closed[].absent` rows, and the `claims[].closed_by` rows still marked `in use`. Both were
+  fixed as checkpoint remediation.
+- dark-feature-scan PASS (0 findings).
+
+**Tracker note.** The CONTENT-049 reviewer's verdict was not parsed (`skip:no-outcome`). Its
+effort row was reconciled by hand, with a note on the row.
+
+**Drift check, before the tag.** Run at `rel-80ee3f95`. Exit 0:
+
+```
+ref                b5ff45916a540958cd5759cdbc254c28cf0262e4  b5ff459 "release: kewlwerks/forqsite@80ee3f95, 67 claims: 6 untouched, 61 holds, 0 unverified"
+index.html          ok  ae8929648914cc7512ed9b09eaecbabc022522cce2376c6294c7ce58d156be84
+gap-handoff.html    ok  7dddeef75973a37c71ef38fdba7044e2c4e0db3811c2b16bfe78a7aaa7e1354f
+nginx.conf          not served — bind-mounted only; no request returns its bytes, so this check cannot cover it
+provenance         claims b5ff459 deployed 2026-11-19T18:25:18Z  (claim, not the basis of the result above)
+result             ok — served bytes match the ref for all 2 bundles
+```
+
+---
+
 _(Add a checkpoint section for each phase. Tag only after full checkpoint sequence passes.)_
