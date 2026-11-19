@@ -114,8 +114,11 @@ starts only from a checker run with 0 stale and 0 reopened.
 - **Tracker.** The CONTENT-049 reviewer's verdict was not parsed (the hook logged
   `skip:no-outcome`). Its effort row was reconciled by hand, with a note on the row.
 - **Release.** The dry run passed with 31 open, 8 changed, 27 added and 0 unverified. The
+  restamp's per-claim results are measured against the previous release's pages. The
   operator then ran `release.sh --yes cp-PM124-main`, which moved the pin from `afed86a7` to
   `80ee3f95`.
+  - The release commit's subject counts checker verdicts from the new pin instead: 67 claims,
+    6 untouched, 61 holding. That is a different measurement of the same manifest.
   - It made release commit `b5ff459` and the annotated tag `rel-80ee3f95`.
   - The release was deployed, drift-checked and pushed.
   - Both bundles serve the bytes committed at the tag.
