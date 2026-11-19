@@ -2,7 +2,7 @@
 id: CONTENT-045
 rail: CONTENT
 title: "Provider lifecycle and SDK: 5.1.0, kit contents, loader and save behaviour, stale claims C-007, C-015 and C-042"
-status: planned
+status: complete
 phase: "16"
 story_class: content
 auth_gated: false
