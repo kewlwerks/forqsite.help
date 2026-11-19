@@ -2,7 +2,7 @@
 id: CONTENT-046
 rail: CONTENT
 title: "Known gaps: close GAP-009 and GAP-014, rewrite GAP-012 and GAP-013, re-pin GAP-004, and add the gaps the sweep found"
-status: planned
+status: complete
 phase: "16"
 story_class: content
 auth_gated: false

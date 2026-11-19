@@ -81,7 +81,7 @@ at the tag.
 |----|-------|--------|
 | CONTENT-044 | Self-hoster routes: backup/restore for `.dump`, remove prestart claims, config and health corrections, clone URL and repository slug | complete |
 | CONTENT-045 | Provider lifecycle and SDK: 5.1.0, kit contents, loader and save behaviour, stale claims C-007, C-015 and C-042 | complete |
-| CONTENT-046 | Known gaps: close GAP-009 and GAP-014, rewrite GAP-012 and GAP-013, re-pin GAP-004, and add the gaps the sweep found | planned |
+| CONTENT-046 | Known gaps: close GAP-009 and GAP-014, rewrite GAP-012 and GAP-013, re-pin GAP-004, and add the gaps the sweep found | complete |
 | CONTENT-047 | New operator-facing content: domains and TLS, media host, health states, editor contract, Known deviations, import, form inbox, content doctor, site settings, embed providers | planned |
 | CONTENT-048 | Release against cp-PM124-main (or the newest checkpoint at run time) | planned |
 
