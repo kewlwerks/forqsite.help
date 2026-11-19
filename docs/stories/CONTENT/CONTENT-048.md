@@ -5,6 +5,7 @@ title: "Release against cp-PM124-main (or the newest checkpoint at run time)"
 status: planned
 phase: "16"
 story_class: content
+execution: orchestrator
 auth_gated: false
 schema_introduces: false
 primary_files:

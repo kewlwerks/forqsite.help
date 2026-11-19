@@ -93,6 +93,39 @@ bundles and the manifest, so they cannot run in parallel. Each content story lea
 `stale-claims.py` free of `stale` findings and `reopened` records in its own area. CONTENT-048
 starts only from a checker run with 0 stale and 0 reopened.
 
+## What happened (2026-11-19)
+
+- **Research.** Three read-only sweeps of forqsite at `cp-PM124-main` found the 9 stale
+  claims and the reopened GAP-004 record that the checker reported. They also found about 15
+  page errors the checker could not see, and the move of the repository to `kewlwerks/forqsite`.
+  The operator chose "fix everything and add all new content" and the slug rename. CER-047 and
+  CER-071 were pulled forward.
+- **CONTENT-044 to CONTENT-047** each passed review on the first attempt.
+  - Review LOWs and one MEDIUM were carried forward into CONTENT-047's spec. The MEDIUM was
+    the C-005 save-path scope: only page-editor saves hold a refused block. Template actions
+    refuse the whole action, and single-block saves and imports reject.
+  - CONTENT-047's spec said the template actions hold. Source showed they refuse, and the page
+    follows source.
+- **CONTENT-049 was added from the CONTENT-047 review.** The orchestrator ran
+  `caddy validate`, using the local caddy image with no network, on the Step 4 Caddyfile. It
+  failed on a one-line `tls { dns … }` block that predates this phase. The story split that
+  block, removed a deployment-specific DNS caching figure, linked GAP-012 to the content doctor,
+  and added `pages.ts` evidence to C-005. It passed review.
+- **Tracker.** The CONTENT-049 reviewer's verdict was not parsed (the hook logged
+  `skip:no-outcome`). Its effort row was reconciled by hand, with a note on the row.
+- **Release.** The dry run passed with 31 open, 8 changed, 27 added and 0 unverified. The
+  operator then ran `release.sh --yes cp-PM124-main`, which moved the pin from `afed86a7` to
+  `80ee3f95`.
+  - It made release commit `b5ff459` and the annotated tag `rel-80ee3f95`.
+  - The release was deployed, drift-checked and pushed.
+  - Both bundles serve the bytes committed at the tag.
+  - The provenance sidecar names `b5ff459`.
+  - Every stamp reads `kewlwerks/forqsite@80ee3f95`.
+- **Gaps.** The list holds 10 gaps:
+  - closed: GAP-009 and GAP-014;
+  - added: GAP-016 and GAP-017;
+  - GAP-010 absorbs forqsite's custom-domain DNS contradiction.
+
 ## Backlog promotions (operator, 2026-11-19: both pulled into CONTENT-044)
 
 - **CER-047** (a non-superuser restore stopping at `COMMENT ON EXTENSION vector`). forqsite now
