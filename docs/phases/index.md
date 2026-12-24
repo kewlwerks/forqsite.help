@@ -10,7 +10,7 @@ Each phase has a dedicated file in `docs/phases/`.
 - Checkpoint tags follow the same naming: `cp-<PRED>NNN-main`, etc.
 - Omit suffix for projects using sequential integer IDs.
 
-**Next to build:** [Phase 16: Catch up with forqsite at cp-PM124-main, now that forqsite.com sends readers here](phase-16.md)
+**Next to build:** [Phase 17: Catch up with forqsite at cp-PM160-main](phase-17.md)
 
 | Phase | Title | Status | Deferred from | Link |
 |-------|-------|--------|---------------|------|
@@ -31,6 +31,7 @@ Each phase has a dedicated file in `docs/phases/`.
 | 14-post1 | Release hardening before the second release | complete | — | [phase-14-post1.md](phase-14-post1.md) |
 | 15 | Keep the published docs correct: fix reader-facing errors, then release against current forqsite | complete | — | [phase-15.md](phase-15.md) |
 | 16 | Catch up with forqsite at cp-PM124-main, now that forqsite.com sends readers here | complete | — | [phase-16.md](phase-16.md) |
+| 17 | Catch up with forqsite at cp-PM160-main | planned | — | [phase-17.md](phase-17.md) |
 
 
 ## Backlog promotions

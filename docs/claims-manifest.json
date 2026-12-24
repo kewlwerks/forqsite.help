@@ -313,7 +313,11 @@
         },
         {
           "path": "docs/operator-runbook.md",
-          "symbol": "A partner is never given an edge IP address."
+          "symbol": "The managed hostname is always the first route."
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "The ring's edge address is the fallback for an apex whose DNS provider has no ALIAS, ANAME"
         },
         {
           "path": "docs/configuration.md",
@@ -339,8 +343,8 @@
       "id": "C-002",
       "page": "index.html",
       "location": "Operations route, \"Upgrade\" section, paragraph after \"EVERY MIGRATION MUST BE READABLE BY THE PREVIOUS VERSION\"",
-      "claim": "Migrations are numbered SQL files applied in journal order by pnpm db:migrate (drizzle-kit migrate), with no down step: 102 forward .sql files under src/db/migrations, ordered by meta/_journal.json, no down file, and no rollback script in package.json.",
-      "quote": "there is no down step: 102 forward",
+      "claim": "Migrations are numbered SQL files applied in journal order by pnpm db:migrate (drizzle-kit migrate), with no down step: 114 forward .sql files under src/db/migrations, ordered by meta/_journal.json, no down file, and no rollback script in package.json.",
+      "quote": "there is no down step: 114 forward",
       "evidence": [
         {
           "path": "package.json",
@@ -348,7 +352,7 @@
         },
         {
           "path": "src/db/migrations/meta/_journal.json",
-          "symbol": "\"tag\": \"0101_tenant_form_notice_recipients\","
+          "symbol": "\"tag\": \"0113_spam_message_no_spaces\","
         }
       ],
       "stamp": "S-02",
@@ -363,10 +367,10 @@
         {
           "path": "src/db/migrations",
           "suffix": ".sql",
-          "n": 102
+          "n": 114
         }
       ],
-      "note": "CHANGED: was \"there is no down step: 100 forward\"; now \"there is no down step: 102 forward\" (forqsite added 0100_contact_submissions_page_forms and 0101_tenant_form_notice_recipients; there are still no down files)."
+      "note": "CHANGED: was \"there is no down step: 102 forward\"; now \"there is no down step: 114 forward\" (forqsite added migrations 0102 to 0113; there are still no down files)."
     },
     {
       "id": "C-003",
@@ -457,7 +461,7 @@
       "id": "C-005",
       "page": "index.html",
       "location": "Operations route, \"Provider packs (condensed)\" section, \"Block configuration.\" paragraph",
-      "claim": "Block settings are a jsonb column on the block row; the page editors' saves (savePageBlocksAction and saveOrgPageBlocksAction) strip undeclared keys from each block the author changed, parse the rest against the block type's dataSchema, and hold a block that does not parse at its stored state while the rest of the page saves; the template create and promote actions treat a held block as a refusal of the whole action; a save with no stored page (saveBlockAction, bundle and content-bundle import) validates every block and refuses the whole save when one fails.",
+      "claim": "Block settings are a jsonb column on the block row; the page editors' saves (savePageBlocksAction and saveOrgPageBlocksAction) write through applyBlockChanges, one operation per changed block with each block keeping its id, strip undeclared keys from each changed block, parse the rest against the block type's dataSchema, and hold a block that does not parse at its stored state while the rest of the page saves; an editor on the older save format is refused as out of date; the template create and promote actions treat a held block as a refusal of the whole action; a tenant bundle or content-bundle import validates every block and refuses the whole import when one fails.",
       "quote": "Only these saves hold a refused block at its stored state",
       "evidence": [
         {
@@ -489,18 +493,6 @@
           "symbol": "if (resolution) return resolveBlocksAgainstStored(registry, blocks, logLabel, resolution)"
         },
         {
-          "path": "src/app/actions/blocks.ts",
-          "symbol": "validateBlockDataAgainstRegistry(blockDataArray, 'savePageBlocksAction', {"
-        },
-        {
-          "path": "src/app/actions/org-blocks.ts",
-          "symbol": "validateBlockDataAgainstRegistry(blockDataArray, 'saveOrgPageBlocksAction', {"
-        },
-        {
-          "path": "src/app/actions/blocks.ts",
-          "symbol": "'saveBlockAction',"
-        },
-        {
           "path": "src/app/actions/page-templates.ts",
           "symbol": "? `This page holds blocks that cannot go into a template."
         },
@@ -515,11 +507,23 @@
         {
           "path": "src/services/migration/content-bundle.ts",
           "symbol": "'importTenantFromArchive',"
+        },
+        {
+          "path": "src/services/content/editor-save.ts",
+          "symbol": " * What both editor save actions (`savePageBlocksAction`, `saveOrgPageBlocksAction`) call, so the two"
+        },
+        {
+          "path": "src/services/content/block-changes.ts",
+          "symbol": "const validation = await validateBlockDataAgainstRegistry(inputs, 'applyBlockChanges', {"
+        },
+        {
+          "path": "src/services/block-registry/index.ts",
+          "symbol": "export const EDITOR_OUT_OF_DATE_MESSAGE = 'This editor is out of date. Reload the page.'"
         }
       ],
       "stamp": "S-03",
       "result": "changed",
-      "note": "CHANGED: was \"A block whose data does not parse is held at its stored state\" on every save, with a block the author did not change written as stored; now \"Only these saves hold a refused block at its stored state\": the page-editor saves hold it, the template actions refuse the whole action, and a save with no stored page refuses the whole save. (Earlier change: was \"A block whose data does not parse rejects\" the whole save with an invalid-data error.)"
+      "note": "CHANGED: was \"a save that carries no stored page validates every block and refuses the whole save when one fails\", with saveBlockAction as an example; now the editor saves send one operation per changed block, saveBlockAction is gone from the page because forqsite removed it, and only the imports refuse as a whole. (Earlier change: the hold at stored state was limited to the page-editor saves.)"
     },
     {
       "id": "C-006",
@@ -555,25 +559,26 @@
     {
       "id": "C-007",
       "page": "index.html",
-      "location": "Operations route, \"Provider packs (condensed)\" section, callout \"One place that namespace does not hold.\"",
-      "claim": "The handle passed to a third-party pack's aaac.generate hook names the built-in core provider as its owner, so storage and log calls land in the core namespace shared with every other pack's generate hook; forqsite lists this as known deviation KD-16 and gives the workaround of prefixing storage keys and log messages with your provider id, and the handle an endpoint handler gets carries the pack's own id.",
-      "quote": "One place that namespace does not hold.",
+      "location": "Operations route, \"Provider packs (condensed)\" section, paragraph \"The namespace holds in every hook.\"",
+      "claim": "The handle passed to a pack's aaac.generate hook and the handle an endpoint handler receives both carry the id of the provider that registered the block type, so storage and log calls land in the pack's own namespace; before the 2026-11-24 fix the aaac.generate handle named the built-in core provider (KD-16).",
+      "quote": "The namespace holds in every hook.",
       "evidence": [
         {
-          "path": "docs/handoff/known-deviations.md",
-          "symbol": "## KD-16 — The handle given to `aaac.generate` attributes storage and logs to the platform's built-in provider"
-        },
-        {
-          "path": "docs/handoff/known-deviations.md",
-          "symbol": "- **Way around:** prefix your own storage keys and log messages with your provider id."
+          "path": "src/services/adaptive/triggers.ts",
+          "symbol": "const providerId = registry.getProviderId(blockType)"
         },
         {
           "path": "src/services/adaptive/triggers.ts",
-          "symbol": "providerId: 'core', // block types from core provider; resolve from registry in Story 14.3+"
+          "symbol": "// pack's storage, spend origin and log source name the pack, not core."
+        },
+        {
+          "path": "docs/handoff/bundle-readme.md",
+          "symbol": "platform now meets that clause: the handle given to `aaac.generate` carries the declaring"
         }
       ],
       "stamp": "S-03",
-      "result": "open"
+      "result": "changed",
+      "note": "CHANGED: was \"One place that namespace does not hold.\", a callout about known deviation KD-16; now \"The namespace holds in every hook.\" because forqsite fixed it and took KD-16 off its list."
     },
     {
       "id": "C-008",
@@ -667,8 +672,8 @@
       "id": "C-012",
       "page": "index.html",
       "location": "Operations route, \"Provider packs (condensed)\" section, install steps 3 and 5",
-      "claim": "The manifest entry is added at /platform-admin/block-providers/install with an id, a module and a tier, \"licensed\" for third-party; every pack loads private, and a private pack cannot be enabled for an organisation.",
-      "quote": "a private pack cannot be enabled",
+      "claim": "The manifest entry is added at /platform-admin/block-providers/install with an id, a module and a tier, \"licensed\" for third-party; every pack loads private, and a private pack is listed to and enable-able by only its owner organisation and organisations holding an active licence.",
+      "quote": "only its owner organisation and organisations holding an active licence see it or can enable it",
       "evidence": [
         {
           "path": "src/app/platform-admin/block-providers/install/AddProviderForm.tsx",
@@ -676,15 +681,24 @@
         },
         {
           "path": "src/services/licensing.ts",
-          "symbol": "const visibility = providerRows[0]?.visibility ?? 'private'"
+          "symbol": "if (row.visibility === 'private') {"
         },
         {
           "path": "src/services/licensing.ts",
-          "symbol": "if (visibility === 'private') {"
+          "symbol": "return { allowed: false, reason: PRIVATE_DENIAL_REASON }"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "- `private` — listed to, and enable-able by, only the owner organisation (set in the Commercials"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "panel) and organisations holding an active licence. It is never requestable, and a manifest"
         }
       ],
       "stamp": "S-03",
-      "result": "open"
+      "result": "changed",
+      "note": "CHANGED: was \"a private pack cannot be enabled\"; now \"only its owner organisation and organisations holding an active licence see it or can enable it\"."
     },
     {
       "id": "C-013",
@@ -753,7 +767,7 @@
       "id": "C-015",
       "page": "index.html",
       "location": "Operations route, \"Provider packs (condensed)\" section, paragraph after the rejection case",
-      "claim": "A pack rejected for a missing client component is not signalled only by one [block-registry] line in the process log: the platform-admin block-providers page lists it with its cause, /api/health names it in rejectedPacks as an id and a cause (namespace, predicate-not-issued, predicate-registry-unavailable or client-registry), and the loader still writes the log line.",
+      "claim": "A pack rejected for a missing client component is not signalled only by one [block-registry] line in the process log: the platform-admin block-providers page lists it with its cause, /api/health, read on the app host, names it in rejectedPacks as an id and a cause (namespace, predicate-not-issued, predicate-registry-unavailable or client-registry), and the loader still writes the log line.",
       "quote": "The log line is not the only signal.",
       "evidence": [
         {
@@ -771,6 +785,10 @@
         {
           "path": "src/app/api/health/route.ts",
           "symbol": "const rejectedPacks = getLastLoadRejectionsAll().map((r) => ({ id: r.providerId, cause: r.cause }))"
+        },
+        {
+          "path": "src/app/api/health/route.ts",
+          "symbol": "{ ok: true, degraded: true, rejectedPackCount: rejectedPacks.length },"
         }
       ],
       "stamp": "S-03",
@@ -1136,7 +1154,7 @@
       "id": "C-033",
       "page": "gap-handoff.html",
       "location": "GAP-012 entry, EVIDENCE row src/services/block-registry/index.ts:558, 697-701, 747-752",
-      "claim": "A block the author leaves untouched is kept unparsed, so its old key survives; only a block the author edits is parsed again, and the keys that parse drops are reported; a save that carries no stored rows still parses every block.",
+      "claim": "A block the author leaves untouched is kept unparsed, so its old key survives; only a block the author edits is parsed again, and the keys that parse drops are reported; an import, which has no stored rows to compare with, parses every block.",
       "quote": "a block the author leaves untouched is kept unparsed",
       "evidence": [
         {
@@ -1578,12 +1596,16 @@
       "id": "C-047",
       "page": "gap-handoff.html",
       "location": "GAP-010 entry, problem and evidence (custom-domain DNS)",
-      "claim": "forqsite's operator runbook says a partner is never given an edge IP address and points a custom domain at the managed hostname, while docs/configuration.md still describes CUSTOM_DOMAIN_DNS_TARGET as the public IP address an apex domain needs an A record for.",
-      "quote": "a partner is never given an edge IP address",
+      "claim": "forqsite's operator runbook gives the managed hostname as the first route for an apex custom domain and an A record to the edge address as the fallback, while docs/configuration.md says an apex domain requires an A record to CUSTOM_DOMAIN_DNS_TARGET.",
+      "quote": "put custom-domain DNS for an apex in a different order",
       "evidence": [
         {
           "path": "docs/operator-runbook.md",
-          "symbol": "A partner is never given an edge IP address."
+          "symbol": "The managed hostname is always the first route."
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "The ring's edge address is the fallback for an apex whose DNS provider has no ALIAS, ANAME"
         },
         {
           "path": "docs/configuration.md",
@@ -1591,8 +1613,8 @@
         }
       ],
       "stamp": "S-07",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+      "result": "changed",
+      "note": "CHANGED: was \"a partner is never given an edge IP address\"; now \"put custom-domain DNS for an apex in a different order\", because the runbook gives the edge address as the apex fallback."
     },
     {
       "id": "C-048",
@@ -1658,25 +1680,33 @@
       "id": "C-050",
       "page": "index.html",
       "location": "Production install route, \"Custom domains: verification and on-demand TLS\" section, verification paragraphs and the CUSTOM_DOMAIN_DNS_TARGET note",
-      "claim": "Check DNS does not check what address the domain resolves to, and the runbook never gives a customer an edge IP, while the Domains screen still shows an apex customer an A record for CUSTOM_DOMAIN_DNS_TARGET or a placeholder.",
-      "quote": "It does not check what address the domain resolves to, and the runbook never gives a customer an edge IP",
+      "claim": "Check DNS does not check what address the domain resolves to; at an apex the managed hostname through an ALIAS, ANAME or flattened CNAME is always the first route, an A record to CUSTOM_DOMAIN_DNS_TARGET is the fallback and does not follow the edge when it moves, and the Domains screen shows an apex customer that A record or a placeholder.",
+      "quote": "At an apex, the managed hostname is always the first route",
       "evidence": [
         {
           "path": "docs/operator-runbook.md",
           "symbol": "seconds. It does not check what address the domain resolves to. A second check within 30"
         },
         {
-          "path": "docs/operator-runbook.md",
-          "symbol": "flattened CNAME to that managed hostname. A partner is never given an edge IP address."
-        },
-        {
           "path": "src/app/admin/[orgSlug]/(org-shell)/[tenantSlug]/settings/domains/DomainActions.tsx",
           "symbol": "{dnsTarget ?? 'your forqsite server\\'s public IP address — ask your operator'}"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "The managed hostname is always the first route."
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "The ring's edge address is the fallback for an apex whose DNS provider has no ALIAS, ANAME"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "edge when it moves. So when a ring's edge address changes, the operator tells each"
         }
       ],
       "stamp": "S-08",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+      "result": "changed",
+      "note": "CHANGED: was \"It does not check what address the domain resolves to, and the runbook never gives a customer an edge IP\"; now \"At an apex, the managed hostname is always the first route\", with an A record to the edge address as the fallback."
     },
     {
       "id": "C-051",
@@ -1880,8 +1910,8 @@
       "id": "C-057",
       "page": "index.html",
       "location": "Provider lifecycle route, \"Where a pack comes from\", Known deviations paragraph",
-      "claim": "known-deviations.md ships in the kit as forqsite's one list of where the platform differs from its contract documents, and currently holds KD-01, KD-02, KD-10 and KD-16.",
-      "quote": "It is forqsite's one list of where the platform differs from its own contract documents",
+      "claim": "known-deviations.md ships in the kit as forqsite's one list of where the platform differs from its contract documents, and currently holds KD-01, KD-02 and KD-10.",
+      "quote": "It currently holds three entries: KD-01",
       "evidence": [
         {
           "path": "docs/handoff/known-deviations.md",
@@ -1897,16 +1927,12 @@
         },
         {
           "path": "docs/handoff/known-deviations.md",
-          "symbol": "## KD-16 — The handle given to `aaac.generate` attributes storage and logs"
-        },
-        {
-          "path": "docs/handoff/known-deviations.md",
           "symbol": "the platform meets its clause. Identifiers are not reused: a"
         }
       ],
       "stamp": "S-11",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+      "result": "changed",
+      "note": "CHANGED: was \"It currently holds four entries\", with KD-16; now \"It currently holds three entries: KD-01\", KD-02 and KD-10."
     },
     {
       "id": "C-058",
@@ -2295,6 +2321,416 @@
       "stamp": "S-12",
       "result": "added",
       "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+    },
+    {
+      "id": "C-072",
+      "page": "index.html",
+      "location": "Operations route, \"Health states and uptime monitoring\" section, note under the commands",
+      "claim": "/api/health returns the rejected packs by id and cause only to a read made on the app host at a loopback address with one loopback client address; every other read, one through the edge proxy included, gets rejectedPackCount and no pack id.",
+      "quote": "so a read from outside gets only the count",
+      "evidence": [
+        {
+          "path": "src/app/api/health/route.ts",
+          "symbol": "{ ok: true, degraded: true, rejectedPackCount: rejectedPacks.length },"
+        },
+        {
+          "path": "src/app/api/health/route.ts",
+          "symbol": "const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '::1', '[::1]'])"
+        },
+        {
+          "path": "src/app/api/health/route.ts",
+          "symbol": "if (parts.length !== 1) return false"
+        }
+      ],
+      "stamp": "S-10",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM160-main on 2026-12-24."
+    },
+    {
+      "id": "C-073",
+      "page": "index.html",
+      "location": "Operations route, \"Form spam filter\" section, first two paragraphs",
+      "claim": "Every visitor post to a page form, the contact endpoint or the built-in form block is scored; none is refused by the filter; a flagged post goes to the Spam folder with no email and the same outcome for the visitor; flagging needs the flag score from at least two counting signals, except an invalid, expired or replayed human check, which flags on its own; Not spam moves a post to the Inbox and sends its notice.",
+      "quote": "The filter never refuses a post.",
+      "evidence": [
+        {
+          "path": "docs/block-provider-spec.md",
+          "symbol": "The filter never refuses a post, and no single signal flags one:"
+        },
+        {
+          "path": "docs/architecture.md",
+          "symbol": "fires `check_valid`; `missing` and `unavailable` fire `check_missing`, so a form whose pack has not adopted the"
+        },
+        {
+          "path": "docs/architecture.md",
+          "symbol": "`flag_score` **and** at least two distinct counting signals with a positive weight fired."
+        },
+        {
+          "path": "src/services/spam/folder.ts",
+          "symbol": "await notifyPageFormPost(tenantId, row.id, {"
+        }
+      ],
+      "stamp": "S-10",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM160-main on 2026-12-24."
+    },
+    {
+      "id": "C-074",
+      "page": "index.html",
+      "location": "Operations route, \"Form spam filter\" section, list",
+      "claim": "Spam posts are deleted after a platform-wide retention period, 30 days by default and settable from 7 to 365, set at /platform-admin/form-spam; each site can override weights and thresholds and turn on a daily digest, off by default, at settings/spam-filter.",
+      "quote": "30 days by default, 7 to 365, for the whole platform",
+      "evidence": [
+        {
+          "path": "src/lib/spam/settings.ts",
+          "symbol": "export const RETENTION_DAYS_RANGE: SpamRange = { default: 30, min: 7, max: 365 }"
+        },
+        {
+          "path": "src/lib/spam/settings.ts",
+          "symbol": "export const FLAG_SCORE_RANGE: SpamRange = { default: 4, min: 2, max: 20 }"
+        },
+        {
+          "path": "src/services/scheduled/spam-purge.ts",
+          "symbol": "const cutoff = sql`NOW() - (INTERVAL '1 day' * ${defaults.retention_days})`"
+        },
+        {
+          "path": "src/db/schema/spam.ts",
+          "symbol": "digestEnabled: boolean('digest_enabled').notNull().default(false),"
+        }
+      ],
+      "stamp": "S-10",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM160-main on 2026-12-24."
+    },
+    {
+      "id": "C-075",
+      "page": "index.html",
+      "location": "Operations route, \"Human check on forms\" section",
+      "claim": "The form human check is a self-hosted proof-of-work check that is off until FORM_CHECK_HMAC_SECRET is set; firstrun.sh does not generate it and .env.local.example does not list it; a set value under 32 characters is refused at boot; without it the challenge endpoint answers 503 and posts are still taken and scored; the work bound is 100,000 by default, from 10,000 to 1,000,000.",
+      "quote": "off until you set a key",
+      "evidence": [
+        {
+          "path": "src/lib/config.ts",
+          "symbol": "export const FORM_CHECK_HMAC_SECRET_MIN_LENGTH = 32"
+        },
+        {
+          "path": "src/lib/config.ts",
+          "symbol": "formCheckHmacSecret:      { env: 'FORM_CHECK_HMAC_SECRET',               required: false, default: '' }"
+        },
+        {
+          "path": "src/lib/form-guard.ts",
+          "symbol": "export const HUMAN_CHECK_BOUND_DEFAULT = 100_000"
+        },
+        {
+          "path": "docs/configuration.md",
+          "symbol": "`/api/form-check/challenge` answers 503, no payload verifies as `valid`, and form posts are still taken and scored without the check."
+        }
+      ],
+      "stamp": "S-10",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM160-main on 2026-12-24.",
+      "absent": [
+        {
+          "path": "scripts/firstrun.sh",
+          "symbol": "FORM_CHECK_HMAC_SECRET"
+        },
+        {
+          "path": ".env.local.example",
+          "symbol": "FORM_CHECK_HMAC_SECRET"
+        }
+      ]
+    },
+    {
+      "id": "C-076",
+      "page": "index.html",
+      "location": "Operations route, \"AI models and fonts: two lists you own\" section, AI models item",
+      "claim": "The platform's AI model list is edited at /platform-admin/ai-models with the exact vendor model id, both rates and their source entered by the admin; an organisation with no saved policy may use every listed model and one with a saved policy must tick a new one; a model in use cannot be deleted, only deprecated.",
+      "quote": "A new vendor model is offered only once you add it",
+      "evidence": [
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "The platform's AI model list is edited at Platform admin, AI models (`/platform-admin/ai-models`)."
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "- Both rates and the source citation are entered by the admin, because vendor model lists carry no prices."
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "- A model in use by any organisation cannot be deleted; deprecate it instead."
+        }
+      ],
+      "stamp": "S-10",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM160-main on 2026-12-24."
+    },
+    {
+      "id": "C-077",
+      "page": "index.html",
+      "location": "Operations route, \"AI models and fonts: two lists you own\" section, \"Outbound access.\" paragraph",
+      "claim": "Saving a direct Anthropic or OpenAI credential checks the model with the vendor at api.anthropic.com or api.openai.com and refuses the save when the vendor cannot be reached; an organisation admin is limited to 10 checks per organisation in 10 minutes; operator-gateway credentials are not checked.",
+      "quote": "Saving a direct Anthropic or OpenAI credential checks the model with the vendor using that key",
+      "evidence": [
+        {
+          "path": "src/lib/ai-provider/model-check.ts",
+          "symbol": "export const ANTHROPIC_CHECK_BASE_URL = 'https://api.anthropic.com'"
+        },
+        {
+          "path": "src/lib/ai-provider/model-check.ts",
+          "symbol": "export const OPENAI_CHECK_BASE_URL = 'https://api.openai.com/v1'"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "(`<vendor>` is Anthropic or OpenAI.) An organisation admin's saves are limited to 10 checks per"
+        }
+      ],
+      "stamp": "S-10",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM160-main on 2026-12-24."
+    },
+    {
+      "id": "C-078",
+      "page": "index.html",
+      "location": "Operations route, \"AI models and fonts: two lists you own\" section, Fonts item",
+      "claim": "A font is added at /platform-admin/fonts only after forqsite fetches its stylesheet from fonts.googleapis.com within 5 seconds; a font cannot be renamed, given other axes or deleted, and a withdrawn font stays on the themes that use it.",
+      "quote": "with a 5-second timeout, and refuses the add if that fails",
+      "evidence": [
+        {
+          "path": "src/services/theme/fonts.ts",
+          "symbol": "const PROBE_TIMEOUT_MS = 5000"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "- Before it writes, forqsite fetches that family's stylesheet from fonts.googleapis.com, with a 5-second timeout."
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "- A new face is a Google face, enabled, and last in the list. A face cannot be renamed, have its axes changed or be deleted."
+        }
+      ],
+      "stamp": "S-10",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM160-main on 2026-12-24."
+    },
+    {
+      "id": "C-079",
+      "page": "index.html",
+      "location": "Operations route, \"Site settings\" section, Favicon and Redirects items",
+      "claim": "A site's favicon is a square PNG from its media library, at least 48 by 48, or an http/https URL, with a platform default when blank; a redirect source may be a slug or one file-style name such as about.html, and its target is a slug or the homepage.",
+      "quote": "The old address is a slug or a file-style name such as",
+      "evidence": [
+        {
+          "path": "src/app/admin/[orgSlug]/(org-shell)/[tenantSlug]/theme/ThemeEditorClient.tsx",
+          "symbol": "PNG from your media library (square, at least 48×48; 180×180 or larger recommended), or an http/https URL. Leave blank for the platform default."
+        },
+        {
+          "path": "src/services/tenant/redirects.ts",
+          "symbol": "const isFileStyle = /^[a-zA-Z0-9-]+\\.[a-zA-Z0-9]+$/.test(from)"
+        },
+        {
+          "path": "src/services/tenant/redirects.ts",
+          "symbol": "if (to === '/') return ''"
+        }
+      ],
+      "stamp": "S-10",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM160-main on 2026-12-24."
+    },
+    {
+      "id": "C-080",
+      "page": "index.html",
+      "location": "Operations route, \"Site settings\" section, Facts item",
+      "claim": "A site's facts are published on its /llms.txt and in its structured data whatever their visibility is set to.",
+      "quote": "Setting a fact's visibility to private does not make it secret",
+      "evidence": [
+        {
+          "path": "src/app/admin/[orgSlug]/(org-shell)/[tenantSlug]/adaptive/context/ContextEditor.tsx",
+          "symbol": "Facts are published on this site&apos;s /llms.txt and in its structured data."
+        },
+        {
+          "path": "src/app/llms.txt/route.ts",
+          "symbol": "const ownFacts = allFacts.filter((f) => f.tenantId === tenantId)"
+        }
+      ],
+      "stamp": "S-10",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM160-main on 2026-12-24."
+    },
+    {
+      "id": "C-081",
+      "page": "index.html",
+      "location": "Architecture route, \"What the scheduler owns\" section",
+      "claim": "The scheduler registers thirteen jobs, among them spam-purge-daily at 03:30, spam-digest-daily at 07:00 and human-check-purge at 15 minutes past each hour.",
+      "quote": "Thirteen jobs registered in",
+      "evidence": [
+        {
+          "path": "scripts/scheduler.ts",
+          "symbol": "{ name: 'spam-purge-daily', cron: '30 3 * * *'"
+        },
+        {
+          "path": "scripts/scheduler.ts",
+          "symbol": "{ name: 'spam-digest-daily', cron: '0 7 * * *'"
+        },
+        {
+          "path": "scripts/scheduler.ts",
+          "symbol": "{ name: 'human-check-purge', cron: '15 * * * *'"
+        }
+      ],
+      "stamp": "S-09",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM160-main on 2026-12-24."
+    },
+    {
+      "id": "C-082",
+      "page": "index.html",
+      "location": "Provider lifecycle route, \"Where a pack comes from\" section, kit paragraph",
+      "claim": "The current kit is revision 4, cut on 2026-11-24, with the SDK 5.1.1, the scaffold 0.3.1, the provider validator 0.4.0 and the content validator 0.5.0.",
+      "quote": "revision 4, cut on 2026-11-24",
+      "evidence": [
+        {
+          "path": "docs/handoff/bundle-readme.md",
+          "symbol": "This bundle is kit revision 4."
+        },
+        {
+          "path": "docs/handoff/bundle-readme.md",
+          "symbol": "| `nullvalues-forqsite-block-provider-sdk-5.1.1.tgz` |"
+        },
+        {
+          "path": "docs/handoff/bundle-readme.md",
+          "symbol": "| `nullvalues-validate-forqsite-content-0.5.0.tgz` |"
+        }
+      ],
+      "stamp": "S-11",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM160-main on 2026-12-24."
+    },
+    {
+      "id": "C-083",
+      "page": "index.html",
+      "location": "Provider lifecycle route, \"What a pack is built against\" section",
+      "claim": "The platform's own SDK is 5.3.0, ahead of the 5.1.1 in the last kit cut; 5.2.0 added frame: 'full-bleed' and 5.3.0 added FormGuard; a pack's package name must be @forqsite-packs/<pack>, because forqsite installs the tarball as delivered.",
+      "quote": "The platform runs SDK",
+      "evidence": [
+        {
+          "path": "packages/forqsite-block-provider-sdk/package.json",
+          "symbol": "\"version\": \"5.3.0\","
+        },
+        {
+          "path": "docs/block-provider-spec.md",
+          "symbol": "- The field arrived in SDK 5.2.0. A pack that declares it must peer on `^5.2.0`."
+        },
+        {
+          "path": "docs/block-provider-spec.md",
+          "symbol": "A form may render the SDK's `<FormGuard />` inside its `<form>` (SDK 5.3.0)."
+        },
+        {
+          "path": "docs/handoff/bundle-readme.md",
+          "symbol": "given. forqsite installs the tarball as delivered and does not rename it, and the scaffold writes"
+        }
+      ],
+      "stamp": "S-11",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM160-main on 2026-12-24."
+    },
+    {
+      "id": "C-084",
+      "page": "index.html",
+      "location": "Provider lifecycle route, \"What the loader rejects.\" callout",
+      "claim": "A clientComponent import path that resolves to no module fails the build; one that is only missing from a stale generated client registry rejects that pack at boot.",
+      "quote": "A client component path that resolves to no module at all never gets this far",
+      "evidence": [
+        {
+          "path": "docs/block-provider-spec.md",
+          "symbol": "| A `clientComponent.importPath` that does not resolve to a module on disk | forqsite's build fails, so the pack does not go live until the path resolves. |"
+        },
+        {
+          "path": "docs/block-provider-spec.md",
+          "symbol": "| A `clientComponent.importPath` that is missing from a stale generated client registry"
+        }
+      ],
+      "stamp": "S-11",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM160-main on 2026-12-24."
+    },
+    {
+      "id": "C-085",
+      "page": "index.html",
+      "location": "Provider lifecycle route, \"Render gets a narrow context.\" item",
+      "claim": "ai.generate works only inside aaac.generate and throws in an endpoint handler, and a third-party pack's endpoints answer only for a tenant whose organisation has the pack enabled.",
+      "quote": "endpoints answer only for organisations that have the pack enabled",
+      "evidence": [
+        {
+          "path": "docs/block-provider-spec.md",
+          "symbol": "In an endpoint `handler` the handle has no AI provider: every `ai.generate` call there throws a"
+        },
+        {
+          "path": "docs/block-provider-spec.md",
+          "symbol": "Both kinds of endpoint answer only for a tenant whose organisation has your pack enabled"
+        }
+      ],
+      "stamp": "S-11",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM160-main on 2026-12-24."
+    },
+    {
+      "id": "C-086",
+      "page": "index.html",
+      "location": "Provider lifecycle route, step 6",
+      "claim": "open_source packs can be enabled by every organisation; licensed packs are listed to every organisation and need an active licence; private packs are listed to and enable-able by only the owner organisation and licence holders, are never requestable, and a manifest tier of core does not override that.",
+      "quote": "No other organisation sees it or can request it",
+      "evidence": [
+        {
+          "path": "src/services/licensing.ts",
+          "symbol": "if (row.visibility === 'private') {"
+        },
+        {
+          "path": "src/services/licensing.ts",
+          "symbol": "return { allowed: false, reason: PRIVATE_DENIAL_REASON }"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "- `private` — listed to, and enable-able by, only the owner organisation (set in the Commercials"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "panel) and organisations holding an active licence. It is never requestable, and a manifest"
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "- `open_source` — listed to every organisation, and every organisation can enable it."
+        },
+        {
+          "path": "docs/operator-runbook.md",
+          "symbol": "- `licensed` — listed to every organisation. Enabling needs an active licence; while locked, the"
+        }
+      ],
+      "stamp": "S-11",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM160-main on 2026-12-24."
+    },
+    {
+      "id": "C-087",
+      "page": "index.html",
+      "location": "Environment variables route, CSP_ENFORCED row",
+      "claim": "The public Content-Security-Policy frames only the page itself, the embed list's providers, MINIO_PUBLIC_URL and, on a site with a Google tag, Google's frame origins, so with CSP_ENFORCED=true a PDF block whose file is on an organisation's own storage or another https site would not load.",
+      "quote": "a PDF block whose file sits in an organisation\\u2019s own storage or on another site would stop showing",
+      "evidence": [
+        {
+          "path": "src/middleware.ts",
+          "symbol": "...getAllowedFrameOrigins(),"
+        },
+        {
+          "path": "docs/architecture.md",
+          "symbol": "unset, links signed by an organisation's own storage (`storageConfigEnc`), and any other https URL an"
+        },
+        {
+          "path": "docs/architecture.md",
+          "symbol": "are a precondition of `CSP_ENFORCED=true`: links signed for `MINIO_ENDPOINT` when `MINIO_PUBLIC_URL` is"
+        }
+      ],
+      "stamp": "S-09",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM160-main on 2026-12-24."
     }
   ],
   "closed": [

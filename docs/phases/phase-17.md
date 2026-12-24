@@ -1,0 +1,78 @@
+---
+era: "001"
+phase_class: production
+---
+
+# forqsite.help — Phase 17: Catch up with forqsite at cp-PM160-main
+
+← [Phase 16: Catch up with forqsite at cp-PM124-main, now that forqsite.com sends readers here](phase-16.md)
+
+<!-- Phase doc = planning surface only. Story-level detail (acceptance criteria,
+     file paths, implementation guidance, test instructions, codebase recon)
+     belongs in docs/stories/<RAIL>/<ID>.md — not here. -->
+## Goal
+
+The site is pinned to forqsite `80ee3f95` (`cp-PM124-main`, 2026-11-18). The newest completed
+checkpoint is `cp-PM160-main` (`9d83c5e3`, 2026-12-21), 861 commits later. Bring every page back
+in line with that checkpoint, add the operator-facing features that arrived in between, and
+release the result through `release.sh`.
+
+forqsite's `main` is further on (PM161 is in progress). Work after the checkpoint is not
+documented here.
+
+## State at the start (measured 2026-12-24)
+
+`stale-claims.py --no-commits cp-PM160-main` reported 8 stale claims and 0 reopened records:
+C-001, C-002, C-005, C-007, C-012, C-047, C-050 and C-057. All ten gaps are still open.
+
+A read of forqsite at the tag found these further errors, which the checker cannot see:
+- the Dev setup clone URL still named the old repository (missed in Phase 16);
+- `/api/health` names rejected packs only to a read made on the app host;
+- the scheduler has thirteen jobs, not ten;
+- a private pack can be enabled by its owner organisation and by licence holders;
+- the SDK is 5.3.0, and the last kit cut is revision 4;
+- the "AAAC not running" row checked `aaacHints`, where the hook is what matters.
+
+## Scope decision
+
+The operator asked for the site to be caught up and set no narrower scope. This phase follows
+the Phase 16 rulings (2026-11-19) unchanged:
+- correct everything, and add all the new operator-facing content;
+- the site documents the default single-instance, non-Docker install, and the Docker path stays
+  a pointer;
+- public-reader hygiene: the class of a mechanism, never this operator's deployment of it.
+
+## Stories
+
+| ID | Title | Status |
+|----|-------|--------|
+| CONTENT-050 | Self-hoster routes: correct what changed by cp-PM160-main, and add spam filter, human check, AI models, fonts and site settings | complete |
+| CONTENT-051 | Provider lifecycle, SDK and known gaps at cp-PM160-main | complete |
+| CONTENT-052 | Release against cp-PM160-main (or the newest checkpoint at run time) | planned |
+
+## Story ordering
+
+CONTENT-050 → 051 → 052. The first two edit the same bundles and manifest, so they were built
+together. CONTENT-052 is the operator's, and starts only from a checker run with 0 stale and
+0 reopened.
+
+## What happened (2026-12-24)
+
+- CONTENT-050 and CONTENT-051 were built in a cloud session without the pairmode tooling, so no
+  effort rows or permission files exist for them. An independent review of the diff stood in for
+  the build loop's reviewer.
+- The stamps were not changed. They read `kewlwerks/forqsite@80ee3f95` until CONTENT-052 restamps
+  them, as in Phase 16.
+- `deploy-selftest.sh` and `restamp-selftest.sh` each report one failed case in that session,
+  because it runs as root and those cases need a file or directory the user cannot access. Both
+  fail the same way on the commit before this phase.
+
+## Backlog promotions
+
+None.
+
+## Schema delivery
+
+| Object | Management surface | Exception |
+|---|---|---|
+| none | — | This phase adds no persistent object. |
