@@ -28,7 +28,7 @@ All references are to forqsite at `cp-PM160-main`. Runbook = `docs/operator-runb
 | 102 forward migrations | 114 | `src/db/migrations/meta/_journal.json` |
 | Health names rejected packs in every answer | Only to a loopback read on the app host; any other read gets `rejectedPackCount` | `src/app/api/health/route.ts` |
 | A customer is never given an edge IP | Managed hostname first; an apex `A` record is the fallback, and customers must be told when the address changes | runbook § 6.2 |
-| `saveBlockAction` refuses a whole save | That action is gone. Editor saves go through `applyBlockChanges`, one operation per changed block | `src/services/content/editor-save.ts` |
+| `saveBlockAction` refuses a whole save | That action is gone. Editor saves send the whole page and go through `applyBlockChanges`, which works out what changed | `src/services/content/editor-save.ts` |
 | Ten scheduler jobs | Thirteen | `scripts/scheduler.ts` |
 | AAAC needs `aaacHints` | It needs an `aaac.generate` hook | runbook § 10.2 |
 | CSP is an admin-only setting | It covers public pages too, and limits what they may frame | `src/middleware.ts` |

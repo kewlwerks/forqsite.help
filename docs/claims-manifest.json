@@ -461,7 +461,7 @@
       "id": "C-005",
       "page": "index.html",
       "location": "Operations route, \"Provider packs (condensed)\" section, \"Block configuration.\" paragraph",
-      "claim": "Block settings are a jsonb column on the block row; the page editors' saves (savePageBlocksAction and saveOrgPageBlocksAction) write through applyBlockChanges, one operation per changed block with each block keeping its id, strip undeclared keys from each changed block, parse the rest against the block type's dataSchema, and hold a block that does not parse at its stored state while the rest of the page saves; an editor on the older save format is refused as out of date; the template create and promote actions treat a held block as a refusal of the whole action; a tenant bundle or content-bundle import validates every block and refuses the whole import when one fails.",
+      "claim": "Block settings are a jsonb column on the block row; the page editors' saves (savePageBlocksAction and saveOrgPageBlocksAction) send the whole page with its stored rows and write through applyBlockChanges, which works out what changed and keeps each block's id; a save made from rows that have since changed is refused; the saves strip undeclared keys from each changed block, parse the rest against the block type's dataSchema, and hold a block that does not parse at its stored state while the rest of the page saves; the template create and promote actions treat a held block as a refusal of the whole action; a tenant bundle or content-bundle import validates every block and refuses the whole import when one fails.",
       "quote": "Only these saves hold a refused block at its stored state",
       "evidence": [
         {
@@ -517,13 +517,13 @@
           "symbol": "const validation = await validateBlockDataAgainstRegistry(inputs, 'applyBlockChanges', {"
         },
         {
-          "path": "src/services/block-registry/index.ts",
-          "symbol": "export const EDITOR_OUT_OF_DATE_MESSAGE = 'This editor is out of date. Reload the page.'"
+          "path": "src/services/content/editor-save.ts",
+          "symbol": "if (changed) return { ok: false, conflict: true, error: SAVE_CONFLICT_MESSAGE }"
         }
       ],
       "stamp": "S-03",
       "result": "changed",
-      "note": "CHANGED: was \"a save that carries no stored page validates every block and refuses the whole save when one fails\", with saveBlockAction as an example; now the editor saves send one operation per changed block, saveBlockAction is gone from the page because forqsite removed it, and only the imports refuse as a whole. (Earlier change: the hold at stored state was limited to the page-editor saves.)"
+      "note": "CHANGED: was \"a save that carries no stored page validates every block and refuses the whole save when one fails\", with saveBlockAction as an example; now the editor saves send the whole page and the server works out what changed, saveBlockAction is gone from the page because forqsite removed it, and only the imports refuse as a whole. (Earlier change: the hold at stored state was limited to the page-editor saves.)"
     },
     {
       "id": "C-006",
@@ -2516,7 +2516,7 @@
       "id": "C-079",
       "page": "index.html",
       "location": "Operations route, \"Site settings\" section, Favicon and Redirects items",
-      "claim": "A site's favicon is a square PNG from its media library, at least 48 by 48, or an http/https URL, with a platform default when blank; a redirect source may be a slug or one file-style name such as about.html, and its target is a slug or the homepage.",
+      "claim": "A site's favicon is a square PNG from its media library, at least 48 by 48, or an http/https URL, with a platform default when blank; a redirect source may be a slug or one file-style name such as about.html, a nested path is refused, and its target is a slug or the homepage.",
       "quote": "The old address is a slug or a file-style name such as",
       "evidence": [
         {
@@ -2540,8 +2540,8 @@
       "id": "C-080",
       "page": "index.html",
       "location": "Operations route, \"Site settings\" section, Facts item",
-      "claim": "A site's facts are published on its /llms.txt and in its structured data whatever their visibility is set to.",
-      "quote": "Setting a fact's visibility to private does not make it secret",
+      "claim": "Every fact a site holds is published on its /llms.txt whatever its visibility, and recognised ones also in its structured data.",
+      "quote": "does not make a fact secret",
       "evidence": [
         {
           "path": "src/app/admin/[orgSlug]/(org-shell)/[tenantSlug]/adaptive/context/ContextEditor.tsx",
@@ -2712,8 +2712,8 @@
       "id": "C-087",
       "page": "index.html",
       "location": "Environment variables route, CSP_ENFORCED row",
-      "claim": "The public Content-Security-Policy frames only the page itself, the embed list's providers, MINIO_PUBLIC_URL and, on a site with a Google tag, Google's frame origins, so with CSP_ENFORCED=true a PDF block whose file is on an organisation's own storage or another https site would not load.",
-      "quote": "a PDF block whose file sits in an organisation\\u2019s own storage or on another site would stop showing",
+      "claim": "The public Content-Security-Policy frames only the page itself, the embed list's providers, MINIO_PUBLIC_URL and, on a site with a Google tag, Google's frame origins, so with CSP_ENFORCED=true a PDF block whose file is on an organisation's own storage or another https site would not load, nor an uploaded PDF when MINIO_PUBLIC_URL is unset.",
+      "quote": "a PDF block whose file sits in an organisation\\u2019s own storage or on another site would stop showing, and so would an uploaded PDF if MINIO_PUBLIC_URL is unset.",
       "evidence": [
         {
           "path": "src/middleware.ts",

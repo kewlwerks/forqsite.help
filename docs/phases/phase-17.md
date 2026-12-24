@@ -60,7 +60,8 @@ together. CONTENT-052 is the operator's, and starts only from a checker run with
 
 - CONTENT-050 and CONTENT-051 were built in a cloud session without the pairmode tooling, so no
   effort rows or permission files exist for them. An independent review of the diff stood in for
-  the build loop's reviewer.
+  the build loop's reviewer. It found one MEDIUM (how the editor sends a save) and five LOWs, all
+  fixed in the same session.
 - The stamps were not changed. They read `kewlwerks/forqsite@80ee3f95` until CONTENT-052 restamps
   them, as in Phase 16.
 - `deploy-selftest.sh` and `restamp-selftest.sh` each report one failed case in that session,
