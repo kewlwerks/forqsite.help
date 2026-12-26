@@ -76,7 +76,7 @@
       "text": "verified 2026-12-25 against kewlwerks/forqsite@58f8d97c",
       "commit": "58f8d97c",
       "date": "2026-12-25",
-      "scope": "Section footer: the Custom domains section, back to its h2 heading, and the Caddyfile block and the opt-in Docker sentence it explains. Reading taken: the Step 4 Caddyfile's admin and wildcard blocks are the page's earlier install guidance, not claims of this footer."
+      "scope": "Section footer: the Custom domains section, back to its h2 heading, and the Caddyfile block and the opt-in Docker sentence it explains. Reading taken: the Step 4 Caddyfile's admin and wildcard blocks are the page's earlier install guidance, not claims of this footer. CONTENT-054 extends the reading to this page's proxy READ FIRST box, the Step 2 and Step 3 admin-account notes, Step 2A (firewall) and the Before go-live checklist, which sit above and below it."
     },
     {
       "id": "S-09",
@@ -2002,7 +2002,7 @@
       "page": "index.html",
       "location": "Operations route, \"Form inbox and per-site notice recipients\" section, limits paragraph",
       "claim": "A page-form post over 64 KiB or with more than 30 distinct fields is refused, a visitor gets 5 posts per hour per site, and a site sends at most 20 notice emails an hour.",
-      "quote": "Each visitor gets 5 posts per hour per site.",
+      "quote": "Each visitor gets 5 posts per hour per site, once the two proxy keys are set (",
       "evidence": [
         {
           "path": "src/lib/page-form-post.ts",
@@ -2019,10 +2019,23 @@
         {
           "path": "src/services/content/submissions.ts",
           "symbol": "export const FORM_NOTICE_SITE_HOURLY_CAP = 20"
+        },
+        {
+          "path": "src/lib/request/client-ip.ts",
+          "symbol": "export const UNKNOWN_CLIENT_IP = 'unknown'"
+        },
+        {
+          "path": "src/lib/request/client-ip.ts",
+          "symbol": "if (!config.trustProxyClientIp) {"
+        },
+        {
+          "path": "src/services/content/submissions.ts",
+          "symbol": "const key = `contact-submit:${tenantId}:${contactRateLimitBucket(clientIp)}`"
         }
       ],
       "stamp": "S-10",
-      "result": "open"
+      "result": "changed",
+      "note": "CHANGED: was \"Each visitor gets 5 posts per hour per site.\"; now \"Each visitor gets 5 posts per hour per site, once the two proxy keys are set (\", because the limit is kept per client address and, with the proxy keys at their default, forqsite has no client address to tell visitors apart."
     },
     {
       "id": "C-061",
@@ -2730,6 +2743,186 @@
         }
       ],
       "stamp": "S-10",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM161-main on 2026-12-25."
+    },
+    {
+      "id": "C-089",
+      "page": "index.html",
+      "location": "Production install route, Step 2 note (db:bootstrap and the dev values in .env.local.example)",
+      "claim": "db:bootstrap creates the dev platform admin with a published password and must not be run on a reachable instance; .env.local.example, which firstrun.sh copies to .env.local, carries the same dev values in its PLATFORM_ADMIN_* lines.",
+      "quote": "it creates a dev account with a published password, and must never be run on an instance anyone else can reach.",
+      "evidence": [
+        {
+          "path": "src/db/bootstrap.ts",
+          "symbol": "// ⚠  NEVER run this script in production. It creates a known dev user."
+        },
+        {
+          "path": "src/db/bootstrap.ts",
+          "symbol": "const DEV_PASSWORD = 'devpassword123'"
+        },
+        {
+          "path": ".env.local.example",
+          "symbol": "PLATFORM_ADMIN_PASSWORD=devpassword123"
+        },
+        {
+          "path": "scripts/firstrun.sh",
+          "symbol": "cp .env.local.example .env.local"
+        }
+      ],
+      "stamp": "S-08",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM161-main on 2026-12-25."
+    },
+    {
+      "id": "C-090",
+      "page": "index.html",
+      "location": "Production install route, Step 2A (firewall)",
+      "claim": "pnpm start listens on every interface, and the app relies on the proxy to tell it who the client is.",
+      "quote": "The start script in Step 3 listens on every interface, and the app relies on the proxy to tell it who the client is.",
+      "evidence": [
+        {
+          "path": "package.json",
+          "symbol": "\"start\": \"dotenv -e .env.local -- next start -H 0.0.0.0 -p 6020\","
+        },
+        {
+          "path": "docs/configuration.md",
+          "symbol": "Setting it to `true` is the operator's statement that this deployment sits behind a reverse proxy"
+        }
+      ],
+      "stamp": "S-08",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM161-main on 2026-12-25."
+    },
+    {
+      "id": "C-091",
+      "page": "index.html",
+      "location": "Production install route, READ FIRST box",
+      "claim": "With TRUST_PROXY_CLIENT_IP at its default false, forqsite does not know the visitor's address: the contact-submit limit is one shared bucket and some per-address limits do not apply.",
+      "quote": "the header key is ignored and forqsite does not know the visitor's address: the per-visitor form limit (5 posts an hour) then applies to the whole site at once, and some per-address limits are off.",
+      "evidence": [
+        {
+          "path": "src/lib/request/client-ip.ts",
+          "symbol": "export const UNKNOWN_CLIENT_IP = 'unknown'"
+        },
+        {
+          "path": "src/lib/request/client-ip.ts",
+          "symbol": "if (!config.trustProxyClientIp) {"
+        },
+        {
+          "path": "src/lib/request/client-ip.ts",
+          "symbol": " * always returns `'unknown'` (`UNKNOWN_CLIENT_IP`), the operator's signal to put a proxy in"
+        },
+        {
+          "path": "src/services/content/submissions.ts",
+          "symbol": "const key = `contact-submit:${tenantId}:${contactRateLimitBucket(clientIp)}`"
+        }
+      ],
+      "stamp": "S-08",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM161-main on 2026-12-25."
+    },
+    {
+      "id": "C-092",
+      "page": "index.html",
+      "location": "Operations route, \"Form inbox and per-site notice recipients\" section, limits paragraph",
+      "claim": "With the proxy keys at their default, the 5 posts an hour limit is shared by every visitor to a site.",
+      "quote": "left at their default, those 5 posts an hour are shared by the whole site.",
+      "evidence": [
+        {
+          "path": "src/lib/request/client-ip.ts",
+          "symbol": "export const UNKNOWN_CLIENT_IP = 'unknown'"
+        },
+        {
+          "path": "src/lib/request/client-ip.ts",
+          "symbol": "if (!config.trustProxyClientIp) {"
+        },
+        {
+          "path": "src/lib/request/client-ip.ts",
+          "symbol": " * always returns `'unknown'` (`UNKNOWN_CLIENT_IP`), the operator's signal to put a proxy in"
+        },
+        {
+          "path": "src/services/content/submissions.ts",
+          "symbol": "const key = `contact-submit:${tenantId}:${contactRateLimitBucket(clientIp)}`"
+        }
+      ],
+      "stamp": "S-10",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM161-main on 2026-12-25."
+    },
+    {
+      "id": "C-093",
+      "page": "index.html",
+      "location": "Production install route, Before go-live checklist, CSP item",
+      "claim": "CSP_ENFORCED defaults to false, which leaves the CSP report-only.",
+      "quote": "once the report-only period shows no breakage; it defaults to",
+      "evidence": [
+        {
+          "path": "src/lib/config.ts",
+          "symbol": "cspEnforced:              { env: 'CSP_ENFORCED',                           required: false, default: false, parse: parseBoolean } satisfies OptionalEntry<boolean>,"
+        },
+        {
+          "path": "src/lib/config.ts",
+          "symbol": "* Enable via CSP_ENFORCED=true after one release cycle of report-only monitoring."
+        }
+      ],
+      "stamp": "S-08",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM161-main on 2026-12-25."
+    },
+    {
+      "id": "C-094",
+      "page": "index.html",
+      "location": "Production install route, Before go-live checklist, pack signatures item",
+      "claim": "REQUIRE_PACK_SIGNATURES defaults to false.",
+      "quote": "where your packs are signed; it defaults to",
+      "evidence": [
+        {
+          "path": "src/lib/config.ts",
+          "symbol": "requirePackSignatures:    { env: 'REQUIRE_PACK_SIGNATURES',              required: false, default: 'false' } satisfies OptionalEntry<string>,"
+        },
+        {
+          "path": "src/lib/config.ts",
+          "symbol": "* Set REQUIRE_PACK_SIGNATURES=true to enforce manifest signing."
+        }
+      ],
+      "stamp": "S-08",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM161-main on 2026-12-25."
+    },
+    {
+      "id": "C-095",
+      "page": "index.html",
+      "location": "Production install route, Before go-live checklist, form check item",
+      "claim": "FORM_CHECK_HMAC_SECRET is optional and, when set, must be at least 32 characters.",
+      "quote": ", at least 32 characters (Human check on forms, on ",
+      "evidence": [
+        {
+          "path": "src/lib/config.ts",
+          "symbol": "export const FORM_CHECK_HMAC_SECRET_MIN_LENGTH = 32"
+        },
+        {
+          "path": "src/lib/config.ts",
+          "symbol": "formCheckHmacSecret:      { env: 'FORM_CHECK_HMAC_SECRET',               required: false, default: '' } satisfies OptionalEntry<string>,"
+        }
+      ],
+      "stamp": "S-08",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM161-main on 2026-12-25."
+    },
+    {
+      "id": "C-096",
+      "page": "index.html",
+      "location": "Production install route, Before go-live checklist, admin login item",
+      "claim": "The first platform admin login prompts for TOTP enrolment.",
+      "quote": "Log in as the new admin and enrol TOTP straight away (Step 5 above).",
+      "evidence": [
+        {
+          "path": "docs/first-run.md",
+          "symbol": "will be prompted to set up TOTP (time-based one-time password). Use an"
+        }
+      ],
+      "stamp": "S-08",
       "result": "added",
       "note": "ADDED: verified against forqsite cp-PM161-main on 2026-12-25."
     }
