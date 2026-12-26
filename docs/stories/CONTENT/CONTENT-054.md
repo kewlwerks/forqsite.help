@@ -2,7 +2,7 @@
 id: CONTENT-054
 rail: CONTENT
 title: "Install and backup steps that are safe to follow as written"
-status: planned
+status: complete
 phase: "18"
 story_class: content
 auth_gated: false
