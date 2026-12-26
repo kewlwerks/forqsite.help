@@ -2,7 +2,7 @@
 id: CONTENT-055
 rail: CONTENT
 title: "Spam filter and pack install wording that neither overstates nor over-explains"
-status: planned
+status: complete
 phase: "18"
 story_class: content
 auth_gated: false
