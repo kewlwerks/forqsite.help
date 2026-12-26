@@ -1,117 +1,117 @@
 {
   "release": {
     "repo": "kewlwerks/forqsite",
-    "commit": "80ee3f95c839b61445a019bf4e78f4113dbef999",
-    "committed": "2026-11-18",
-    "pinned": "2026-11-19"
+    "commit": "58f8d97cba8629a043669a11c7e43abdb3b5be4d",
+    "committed": "2026-12-25",
+    "pinned": "2026-12-25"
   },
   "stamps": [
     {
       "id": "S-01",
       "page": "index.html",
       "location": "Sidebar, under the \"Known gaps →\" link (every route)",
-      "text": "repo: kewlwerks/forqsite@80ee3f95<br>verified: 2026-11-19",
-      "commit": "80ee3f95",
-      "date": "2026-11-19",
+      "text": "repo: kewlwerks/forqsite@58f8d97c<br>verified: 2026-12-25",
+      "commit": "58f8d97c",
+      "date": "2026-12-25",
       "scope": "The Known gaps callout: the claim that the linked gaps list (gap-handoff.html) is current at this commit."
     },
     {
       "id": "S-02",
       "page": "index.html",
       "location": "Operations (Day-two runbook) route, footer of the \"Upgrade\" section",
-      "text": "verified 2026-11-19 against kewlwerks/forqsite@80ee3f95",
-      "commit": "80ee3f95",
-      "date": "2026-11-19",
+      "text": "verified 2026-12-25 against kewlwerks/forqsite@58f8d97c",
+      "commit": "58f8d97c",
+      "date": "2026-12-25",
       "scope": "Section footer: the \"Upgrade\" section, back to its h2 heading. Reading taken: the callout above that heading (a pointer to the Backup & recovery route) is navigation, not a claim, and is not covered."
     },
     {
       "id": "S-03",
       "page": "index.html",
       "location": "Operations (Day-two runbook) route, footer of the \"Provider packs (condensed)\" section",
-      "text": "verified 2026-11-19 against kewlwerks/forqsite@80ee3f95",
-      "commit": "80ee3f95",
-      "date": "2026-11-19",
+      "text": "verified 2026-12-25 against kewlwerks/forqsite@58f8d97c",
+      "commit": "58f8d97c",
+      "date": "2026-12-25",
       "scope": "Section footer: the \"Provider packs (condensed)\" section, back to its h2 heading (the previous stamp closes the Upgrade section)."
     },
     {
       "id": "S-04",
       "page": "index.html",
       "location": "Promoting a change route, footer of the page (after \"Which collapses are safe\")",
-      "text": "verified 2026-11-19 against kewlwerks/forqsite@80ee3f95",
-      "commit": "80ee3f95",
-      "date": "2026-11-19",
+      "text": "verified 2026-12-25 against kewlwerks/forqsite@58f8d97c",
+      "commit": "58f8d97c",
+      "date": "2026-12-25",
       "scope": "Reading taken: a page footer covering the whole Promoting a change route, not only its last h2 section. It is the only stamp on that route, it sits after the closing paragraph with extra spacing, and the page is one argument whose forqsite facts sit in its earlier sections. Advice to the operator (which environments to collapse) is not a forqsite claim and is not listed."
     },
     {
       "id": "S-05",
       "page": "gap-handoff.html",
       "location": "Intro, third paragraph (the ordering assumption), inline",
-      "text": "Verified 2026-11-19 against <span style=\"font-family:'Geist Mono',monospace; font-size:13px;\">kewlwerks/forqsite@80ee3f95</span>",
-      "commit": "80ee3f95",
-      "date": "2026-11-19",
+      "text": "Verified 2026-12-25 against <span style=\"font-family:'Geist Mono',monospace; font-size:13px;\">kewlwerks/forqsite@58f8d97c</span>",
+      "commit": "58f8d97c",
+      "date": "2026-12-25",
       "scope": "Inline stamp: its own paragraph, the ordering assumption that production stays non-docker. Reading taken: it does not extend to the TL;DR ordering below it or to the GAP entries, which the footer stamp covers."
     },
     {
       "id": "S-06",
       "page": "gap-handoff.html",
       "location": "GAP-012 entry, last row of the EVIDENCE table",
-      "text": "['kewlwerks/forqsite@80ee3f95', 'every line above checked at this commit on 2026-11-19']",
-      "commit": "80ee3f95",
-      "date": "2026-11-19",
+      "text": "['kewlwerks/forqsite@58f8d97c', 'every line above checked at this commit on 2026-12-25']",
+      "commit": "58f8d97c",
+      "date": "2026-12-25",
       "scope": "Table-row stamp: the five GAP-012 evidence rows above it. The GAP-012 entry as a whole (its problem statement) is a GAP entry and is covered by the footer stamp."
     },
     {
       "id": "S-07",
       "page": "gap-handoff.html",
       "location": "Page footer, below the last GAP entry",
-      "text": "forqsite known gaps · verified against kewlwerks/forqsite@80ee3f95 · 19 november 2026",
-      "commit": "80ee3f95",
-      "date": "2026-11-19",
+      "text": "forqsite known gaps · verified against kewlwerks/forqsite@58f8d97c · 25 december 2026",
+      "commit": "58f8d97c",
+      "date": "2026-12-25",
       "scope": "Page footer: every GAP entry on the page, one claim per entry for its problem statement and evidence rows, except the GAP-012 evidence rows, which carry their own table-row stamp."
     },
     {
       "id": "S-08",
       "page": "index.html",
       "location": "Production install route, footer of the \"Custom domains: verification and on-demand TLS\" section",
-      "text": "verified 2026-11-19 against kewlwerks/forqsite@80ee3f95",
-      "commit": "80ee3f95",
-      "date": "2026-11-19",
+      "text": "verified 2026-12-25 against kewlwerks/forqsite@58f8d97c",
+      "commit": "58f8d97c",
+      "date": "2026-12-25",
       "scope": "Section footer: the Custom domains section, back to its h2 heading, and the Caddyfile block and the opt-in Docker sentence it explains. Reading taken: the Step 4 Caddyfile's admin and wildcard blocks are the page's earlier install guidance, not claims of this footer."
     },
     {
       "id": "S-09",
       "page": "index.html",
       "location": "Architecture (Production topology) route, footer of the \"Public media host and signed links\" section",
-      "text": "verified 2026-11-19 against kewlwerks/forqsite@80ee3f95",
-      "commit": "80ee3f95",
-      "date": "2026-11-19",
+      "text": "verified 2026-12-25 against kewlwerks/forqsite@58f8d97c",
+      "commit": "58f8d97c",
+      "date": "2026-12-25",
       "scope": "Section footer: the Public media host and signed links section, back to its h2 heading, and the scheduler row for notifications-drain."
     },
     {
       "id": "S-10",
       "page": "index.html",
       "location": "Operations (Day-two runbook) route, footer of the last section, \"Site settings\"",
-      "text": "verified 2026-11-19 against kewlwerks/forqsite@80ee3f95",
-      "commit": "80ee3f95",
-      "date": "2026-11-19",
+      "text": "verified 2026-12-25 against kewlwerks/forqsite@58f8d97c",
+      "commit": "58f8d97c",
+      "date": "2026-12-25",
       "scope": "Section footer covering the five sections added after the Incidents table, back to the \"Health states and uptime monitoring\" heading: that section, Content import, Form inbox and per-site notice recipients, Content doctor and Site settings."
     },
     {
       "id": "S-11",
       "page": "index.html",
       "location": "Provider lifecycle route, footer of the page (after the Trust model callout)",
-      "text": "verified 2026-11-19 against kewlwerks/forqsite@80ee3f95",
-      "commit": "80ee3f95",
-      "date": "2026-11-19",
+      "text": "verified 2026-12-25 against kewlwerks/forqsite@58f8d97c",
+      "commit": "58f8d97c",
+      "date": "2026-12-25",
       "scope": "Reading taken: a page footer covering only the passages this release edited, not the whole route: the editor-contract check under the swap, the Known deviations paragraph and the media bullet under Where a pack comes from, and the boot steps note."
     },
     {
       "id": "S-12",
       "page": "index.html",
       "location": "Backup & recovery route, footer after the restore notes",
-      "text": "verified 2026-11-19 against kewlwerks/forqsite@80ee3f95",
-      "commit": "80ee3f95",
-      "date": "2026-11-19",
+      "text": "verified 2026-12-25 against kewlwerks/forqsite@58f8d97c",
+      "commit": "58f8d97c",
+      "date": "2026-12-25",
       "scope": "Reading taken: a footer covering only the passages this release edited: the embed list in 4, the password source and the wipe sentence in the restore notes."
     }
   ],
@@ -448,14 +448,13 @@
         }
       ],
       "stamp": "S-02",
-      "result": "changed",
+      "result": "open",
       "absent": [
         {
           "path": "package.json",
           "symbol": "prestart"
         }
-      ],
-      "note": "CHANGED: was \"runs two migration checks, and both always exit 0\" (the start hook that ran them); now \"runs neither migration check, and nothing blocks start over it\"."
+      ]
     },
     {
       "id": "C-005",
@@ -522,8 +521,7 @@
         }
       ],
       "stamp": "S-03",
-      "result": "changed",
-      "note": "CHANGED: was \"a save that carries no stored page validates every block and refuses the whole save when one fails\", with saveBlockAction as an example; now the editor saves send the whole page and the server works out what changed, saveBlockAction is gone from the page because forqsite removed it, and only the imports refuse as a whole. (Earlier change: the hold at stored state was limited to the page-editor saves.)"
+      "result": "open"
     },
     {
       "id": "C-006",
@@ -760,8 +758,7 @@
         }
       ],
       "stamp": "S-03",
-      "result": "changed",
-      "note": "CHANGED: was \"never consults the provider registry\"; now \"then loads the providers, and reports a rejected pack as\" degraded in a 200 body."
+      "result": "open"
     },
     {
       "id": "C-015",
@@ -792,8 +789,7 @@
         }
       ],
       "stamp": "S-03",
-      "result": "changed",
-      "note": "CHANGED: was \"The only signal is a single line in the process log naming the pack\" and that the block-providers page does not show this class; now \"The log line is not the only signal.\", with the admin page and /api/health both naming the pack and its cause."
+      "result": "open"
     },
     {
       "id": "C-016",
@@ -1175,8 +1171,7 @@
         }
       ],
       "stamp": "S-06",
-      "result": "changed",
-      "note": "CHANGED: was \"the only validation on the save path\"; now \"a block the author leaves untouched is kept unparsed\". At forqsite commit cp-PM124-main the resolved save path keeps a row the author did not change as stored (index.ts:697-701) and parses only an edited block, reporting the keys dropped (:747-752); only a save that carries no stored rows still parses every block (:558), so the old key is lost on the next edit of that block, not on the next save of the page."
+      "result": "open"
     },
     {
       "id": "C-034",
@@ -1311,8 +1306,7 @@
         }
       ],
       "stamp": "S-07",
-      "result": "changed",
-      "note": "CHANGED: was \"against that file the line returns four lines\"; now \"against that file the line returns nine lines\". At forqsite commit cp-PM124-main the unanchored grep matches nine lines of .env.local.example (lines 6, 9, 13, 33, 43, 68, 70, 74 and 81), the added ones being comment lines about TEST_DATABASE_URL, one of them a commented-out URL."
+      "result": "open"
     },
     {
       "id": "C-039",
@@ -1355,8 +1349,7 @@
         }
       ],
       "stamp": "S-02",
-      "result": "changed",
-      "note": "CHANGED: was the block \"pnpm install --frozen-lockfile\\npnpm db:migrate\\npnpm build\"; now \"pnpm db:check-migration-hashes\" follows \"pnpm db:migrate\" in a seven-command block, this site's addition. Verified at forqsite commit 1fda3228 on 2026-09-30, when this block was brought under the section's stamp; that stamp then printed 2026-09-24, the date the claims it already covered were verified. The block departs from the runbook's section 12.1 where this site makes its own choice, not a forqsite claim: it restarts this site's systemd units, named on the Process supervision route, where the runbook writes pm2 restart forqsite or your process manager, and it installs with --frozen-lockfile, as forqsite's first-run script does, where the runbook writes pnpm install. The cd path is this site's install location from the Install sequence route."
+      "result": "open"
     },
     {
       "id": "C-040",
@@ -1547,8 +1540,7 @@
         }
       ],
       "stamp": "S-07",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19.",
+      "result": "open",
       "absent": [
         {
           "path": "docs/operator-runbook.md",
@@ -1589,8 +1581,7 @@
         }
       ],
       "stamp": "S-07",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+      "result": "open"
     },
     {
       "id": "C-047",
@@ -1637,8 +1628,7 @@
         }
       ],
       "stamp": "S-07",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+      "result": "open"
     },
     {
       "id": "C-049",
@@ -1673,8 +1663,7 @@
         }
       ],
       "stamp": "S-08",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+      "result": "open"
     },
     {
       "id": "C-050",
@@ -1741,8 +1730,7 @@
         }
       ],
       "stamp": "S-08",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+      "result": "open"
     },
     {
       "id": "C-052",
@@ -1777,8 +1765,7 @@
         }
       ],
       "stamp": "S-08",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+      "result": "open"
     },
     {
       "id": "C-053",
@@ -1805,8 +1792,7 @@
         }
       ],
       "stamp": "S-09",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+      "result": "open"
     },
     {
       "id": "C-054",
@@ -1839,8 +1825,7 @@
         }
       ],
       "stamp": "S-09",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+      "result": "open"
     },
     {
       "id": "C-055",
@@ -1871,8 +1856,7 @@
         }
       ],
       "stamp": "S-10",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+      "result": "open"
     },
     {
       "id": "C-056",
@@ -1903,8 +1887,7 @@
         }
       ],
       "stamp": "S-11",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+      "result": "open"
     },
     {
       "id": "C-057",
@@ -1971,8 +1954,7 @@
         }
       ],
       "stamp": "S-10",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+      "result": "open"
     },
     {
       "id": "C-059",
@@ -2013,8 +1995,7 @@
         }
       ],
       "stamp": "S-10",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+      "result": "open"
     },
     {
       "id": "C-060",
@@ -2041,8 +2022,7 @@
         }
       ],
       "stamp": "S-10",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+      "result": "open"
     },
     {
       "id": "C-061",
@@ -2067,8 +2047,7 @@
         }
       ],
       "stamp": "S-09",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+      "result": "open"
     },
     {
       "id": "C-062",
@@ -2095,8 +2074,7 @@
         }
       ],
       "stamp": "S-10",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+      "result": "open"
     },
     {
       "id": "C-063",
@@ -2123,8 +2101,7 @@
         }
       ],
       "stamp": "S-10",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+      "result": "open"
     },
     {
       "id": "C-064",
@@ -2147,8 +2124,7 @@
         }
       ],
       "stamp": "S-10",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+      "result": "open"
     },
     {
       "id": "C-065",
@@ -2171,8 +2147,7 @@
         }
       ],
       "stamp": "S-12",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+      "result": "open"
     },
     {
       "id": "C-066",
@@ -2191,8 +2166,7 @@
         }
       ],
       "stamp": "S-12",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+      "result": "open"
     },
     {
       "id": "C-067",
@@ -2215,8 +2189,7 @@
         }
       ],
       "stamp": "S-12",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+      "result": "open"
     },
     {
       "id": "C-068",
@@ -2235,8 +2208,7 @@
         }
       ],
       "stamp": "S-11",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+      "result": "open"
     },
     {
       "id": "C-069",
@@ -2259,8 +2231,7 @@
         }
       ],
       "stamp": "S-11",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+      "result": "open"
     },
     {
       "id": "C-070",
@@ -2295,8 +2266,7 @@
         }
       ],
       "stamp": "S-08",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+      "result": "open"
     },
     {
       "id": "C-071",
@@ -2319,8 +2289,7 @@
         }
       ],
       "stamp": "S-12",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM124-main on 2026-11-19."
+      "result": "open"
     },
     {
       "id": "C-072",
