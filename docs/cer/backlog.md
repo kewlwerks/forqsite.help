@@ -103,6 +103,7 @@ Important, not urgent. Quality improvements, architectural refinements.
 | CER-076 | The env table says signup email verification "degrades off silently" without SMTP, but does not say outright not to set `SIGNUP_HOSTNAME` without SMTP. Fix shape: one sentence. | adversarial review (Fable) | 2026-12-25 | 18 |
 | CER-077 | The pages are stamped as verified against one forqsite commit, but the install clones the default branch and `git pull`s, so readers run code the site has not verified. Fix shape: say so next to the clone step, or give the checkpoint tag to check out. | adversarial review (Fable) | 2026-12-25 | 18 |
 | CER-078 | This site's own `nginx.conf` sets no `X-Content-Type-Options` or `frame-ancestors`, and leaves `server_tokens` on. Low value for a static page; check first whether the edge proxy already adds these headers. | adversarial review (both) | 2026-12-25 | 18 |
+| CER-079 | `scripts/release.sh` treats "release.commit is the target and rel-<t8> exists" as already released and exits 0, so it cannot publish page changes made against an unchanged forqsite target. Phase 18's safety fixes had to go out through `deploy.sh` and `drift-check.sh` run directly, with no `rel-` tag (CONTENT-056). Fix shape: a content-only path that requires the checker to be clean at the pinned commit, deploys and drift-checks HEAD, and tags `rel-<t8>-<n>` or records the deploy in the manifest; it would need its own proving pass, because it pushes. | release (CONTENT-056) | 2026-12-25 | 18 |
 
 ---
 

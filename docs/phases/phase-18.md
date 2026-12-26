@@ -50,6 +50,18 @@ CER-072 (MinIO secret key on the command line), CER-073 (owner-only backup direc
 operator on 2026-12-25. The review's remaining LOW findings that are safe to publish went to
 Do Later as CER-075 to CER-078.
 
+## What happened (2026-12-25)
+
+- CONTENT-054's first review failed on one MEDIUM: claim C-091 in the public manifest named which
+  per-address limits are off by default. The builder fixed it in the same worktree, with two LOW
+  Step 2A clauses: a non-default ssh port, and the Docker path. The same reviewer then passed it.
+- CONTENT-055 passed review with one MEDIUM. The spec had the page say that setting the form check
+  key makes bot posts likelier to be flagged, which overstates it. The orchestrator removed the
+  sentence from the page, C-075 and the spec.
+- CONTENT-056: `release.sh` could not publish against the already-released `cp-PM161-main`
+  (CER-079). The release job's last steps were run directly: deploy and drift-check at `37b1e2b`,
+  then push. The story's Evidence section has the detail.
+
 ## Schema delivery
 
 For each new persistent schema object (table, collection, migration) introduced in

@@ -34,3 +34,19 @@ This runs on `main` after CONTENT-054 and CONTENT-055 have merged, from the oper
 
 1. Every stamp on both pages names the release commit.
 2. The drift check exits 0 against the live site.
+
+## Evidence
+
+On 2026-12-25 `release.sh --dry-run --latest-checkpoint` resolved `cp-PM161-main` (`58f8d97c`), still
+the newest checkpoint. It stopped with "already released": `release.commit` is `58f8d97c` and
+`rel-58f8d97c` exists, so the job cannot publish page changes made against an unchanged target
+(CER-079).
+
+The claims were re-checked against that same commit (92 claims, 0 stale, 0 reopened), so the stamps
+were still correct. The release job's last steps were therefore run directly, in its order:
+- `deploy.sh --ref 37b1e2b`, the merged `main`;
+- `drift-check.sh --ref 37b1e2b`, which reported the served bytes match the ref for both bundles;
+- then a push of `main`.
+
+No `rel-` tag was made, because the tag names a forqsite commit and that one was already released.
+
