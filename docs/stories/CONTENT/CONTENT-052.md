@@ -2,7 +2,7 @@
 id: CONTENT-052
 rail: CONTENT
 title: "Release against cp-PM160-main (or the newest checkpoint at run time)"
-status: planned
+status: complete
 phase: "17"
 story_class: content
 auth_gated: false

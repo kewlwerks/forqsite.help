@@ -49,7 +49,7 @@ the Phase 16 rulings (2026-11-19) unchanged:
 | CONTENT-050 | Self-hoster routes: correct what changed by cp-PM160-main, and add spam filter, human check, AI models, fonts and site settings | complete |
 | CONTENT-051 | Provider lifecycle, SDK and known gaps at cp-PM160-main | complete |
 | CONTENT-053 | Forms export of Inbox and Spam posts, at cp-PM161-main | complete |
-| CONTENT-052 | Release against cp-PM160-main (or the newest checkpoint at run time) | planned |
+| CONTENT-052 | Release against cp-PM160-main (or the newest checkpoint at run time) | complete |
 
 ## Story ordering
 
@@ -82,6 +82,10 @@ check: it adds the one operator-facing change in PM161, and CONTENT-052 then rel
 - CONTENT-053 adds the Forms export and claim C-088. The orchestrator removed one sentence the builder
   added ("A flagged post can leave the platform only this way"), because a database backup also carries
   posts off the platform.
+- CONTENT-052 released against `cp-PM161-main` (`58f8d97c`), the newest checkpoint, whose check was
+  clean: 84 claims, 9 untouched, 75 holds, 0 stale, 0 reopened. Release commit `f13ed0d`, tag
+  `rel-58f8d97c`. Both bundles were deployed and verified, the drift check reported the served bytes
+  match the ref for both, and `main` and the tag were pushed.
 
 ## Backlog promotions
 
