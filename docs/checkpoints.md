@@ -566,4 +566,54 @@ result             ok — served bytes match the ref for all 2 bundles
 
 ---
 
+## cp-17
+
+**Phase:** 17 — Catch up with forqsite at cp-PM160-main
+**Tag command:** `git tag cp-17 && git push origin main --tags`
+
+**Release commit:** `kewlwerks/forqsite@58f8d97c` (`cp-PM161-main`), pinned on 2026-12-25 by the
+attended release `rel-58f8d97c` (release commit `f13ed0d`). The phase was planned against
+`cp-PM160-main`. `cp-PM161-main` was tagged before the release with a clean check, so CONTENT-052
+used it under its step 2.
+
+**Scope.** The Phase 16 rulings (2026-11-19) were applied unchanged: correct everything, add all
+the new operator-facing content, and document the single-instance non-Docker default.
+
+**Acceptance.** All 4 stories are complete.
+- **CONTENT-050 and CONTENT-051** were built in a cloud session without the pairmode tooling. A
+  joint independent review on 2026-12-25 passed them, with no CRITICAL or HIGH finding. Its
+  MEDIUM, that the content doctor gap evidence had moved at PM161, was fixed in CONTENT-053.
+- **CONTENT-053** was added on 2026-12-25 for PM161. It covers the Forms export of Inbox and Spam
+  posts (claim C-088) and re-pins the content doctor evidence to
+  `docs/operator-runbook.md:3843-3874`. It passed review with no findings.
+- **CONTENT-052:** the release, run with `--yes`. It was marked complete with
+  `mark-story-complete`.
+
+**Gates:**
+- security PASS (opus), with no findings.
+- intent ALIGNED. Its four LOW doc findings (the PM161 outcome in the Goal, CONTENT-052
+  evidence, CONTENT-053 context, and the phase status pointers) were fixed before the tag, or by
+  the tag step itself.
+- docs PASS. Its one LOW finding (the phase title still names PM160) is answered by the Goal's
+  outcome line.
+- dark-feature-scan PASS (0 findings).
+
+**Tracker note.** The cloud build left no builder rows for CONTENT-050 and CONTENT-051. The
+joint review's usage is recorded on CONTENT-050's reviewer row. CONTENT-051's reviewer row
+carries a PASS and no tokens, on purpose, so the review is not counted twice. The note on the
+row says so.
+
+**Drift check, before the tag.** Run at `rel-58f8d97c`. Exit 0:
+
+```
+ref                f13ed0d7039ad6a053b1e0c9956236b75d87a730  f13ed0d "release: kewlwerks/forqsite@58f8d97c, 84 claims: 9 untouched, 75 holds, 0 unverified"
+index.html          ok  dc42776fa0d932a8ebb7eae0c52870b223c301bfdcc917016d6dbb5a08adb5a7
+gap-handoff.html    ok  1853302176400def2d435f2e7fd0aeb006d91ab4cffb64b7021fc885518c811f
+nginx.conf          not served — bind-mounted only; no request returns its bytes, so this check cannot cover it
+provenance         claims f13ed0d deployed 2026-12-26T02:10:03Z  (claim, not the basis of the result above)
+result             ok — served bytes match the ref for all 2 bundles
+```
+
+---
+
 _(Add a checkpoint section for each phase. Tag only after full checkpoint sequence passes.)_
