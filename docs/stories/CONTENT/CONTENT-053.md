@@ -2,16 +2,18 @@
 id: CONTENT-053
 rail: CONTENT
 title: "Forms export of Inbox and Spam posts, at cp-PM161-main"
-status: planned
+status: complete
 phase: "17"
 story_class: content
 auth_gated: false
 schema_introduces: false
 primary_files:
   - index.html
+  - gap-handoff.html
   - docs/claims-manifest.json
 touches:
   - index.html
+  - gap-handoff.html
   - docs/claims-manifest.json
 narrative_roles: []
 ---
@@ -48,13 +50,20 @@ not bear out. Edit through `scripts/bundle-template.py`. Add one manifest claim 
 with evidence symbols from the files above, `result: "added"`, and a note dated the build day
 naming `cp-PM161-main`, on the stamp the section's other claims use.
 
+**Gap evidence re-pin.** The Phase 17 review found that the gap page's content doctor evidence,
+`docs/operator-runbook.md:3810-3842`, moved to `3843-3874` at `cp-PM161-main` (33 lines were
+added above it). Re-pin it in `gap-handoff.html`, and anywhere else it is cited, through
+`bundle-template.py`. No other gap citation moved.
+
 ## Ensures
 
 1. The paragraph is on the page, and every point in it matches forqsite at `cp-PM161-main`.
 2. The new claim is in `docs/claims-manifest.json`, and its quote appears verbatim in the page.
 3. `stale-claims.py --no-commits cp-PM161-main` reports 0 stale and 0 reopened, and the new
    claim reads `holds` or `untouched`.
-4. All `scripts/*-selftest.sh` pass and `bundle-template.py verify` passes on `index.html`.
+4. The gap page cites `docs/operator-runbook.md:3843-3874` for the content doctor, and no
+   copy of `3810-3842` remains.
+5. All `scripts/*-selftest.sh` pass and `bundle-template.py verify` passes on both bundles.
 
 ## Out of scope
 

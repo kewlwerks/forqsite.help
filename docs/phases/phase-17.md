@@ -48,7 +48,7 @@ the Phase 16 rulings (2026-11-19) unchanged:
 |----|-------|--------|
 | CONTENT-050 | Self-hoster routes: correct what changed by cp-PM160-main, and add spam filter, human check, AI models, fonts and site settings | complete |
 | CONTENT-051 | Provider lifecycle, SDK and known gaps at cp-PM160-main | complete |
-| CONTENT-053 | Forms export of Inbox and Spam posts, at cp-PM161-main | planned |
+| CONTENT-053 | Forms export of Inbox and Spam posts, at cp-PM161-main | complete |
 | CONTENT-052 | Release against cp-PM160-main (or the newest checkpoint at run time) | planned |
 
 ## Story ordering
@@ -69,6 +69,19 @@ check: it adds the one operator-facing change in PM161, and CONTENT-052 then rel
 - `deploy-selftest.sh` and `restamp-selftest.sh` each report one failed case in that session,
   because it runs as root and those cases need a file or directory the user cannot access. Both
   fail the same way on the commit before this phase.
+
+## What happened (2026-12-25)
+
+- `main` fast-forwarded to the cloud session's commits. All selftests pass on this host, which does
+  not run as root.
+- An independent review of CONTENT-050 and CONTENT-051 passed with no CRITICAL or HIGH finding. Its
+  MEDIUM: the gap page's content doctor evidence moved at `cp-PM161-main`. CONTENT-053 re-pins it to
+  `docs/operator-runbook.md:3843-3874`. The old range, `3810-3842`, ended one line past the end of the
+  file at `cp-PM160-main`, so the new range ends at the file's last line. Its LOW, `backup.sh:72-74`
+  leaving out the closing `fi`, needs no change.
+- CONTENT-053 adds the Forms export and claim C-088. The orchestrator removed one sentence the builder
+  added ("A flagged post can leave the platform only this way"), because a database backup also carries
+  posts off the platform.
 
 ## Backlog promotions
 

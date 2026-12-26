@@ -2731,6 +2731,38 @@
       "stamp": "S-09",
       "result": "added",
       "note": "ADDED: verified against forqsite cp-PM160-main on 2026-12-24."
+    },
+    {
+      "id": "C-088",
+      "page": "index.html",
+      "location": "Operations route, \"Form spam filter\" section, export paragraph",
+      "claim": "The Forms page exports a site's stored posts as a CSV, newest first, from the Inbox, the Spam folder or both; the control shows when the Inbox or Spam folder holds posts and needs inbox:view; rows carry folder, origin, spam score and signals, never the visitor's IP address; above 20,000 posts in the chosen folder the export is refused with the count and no file is produced; it covers posts in the site's Inbox and Spam folder, not form block posts a pack keeps in its own storage.",
+      "quote": "Above 20,000 posts in the chosen folder the export is refused with the count and no file is produced",
+      "evidence": [
+        {
+          "path": "docs/architecture.md",
+          "symbol": "**CSV export (Story CTA-027).** The Forms page's export, `exportSubmissionsAsCsvAction(tenantId, folder)`"
+        },
+        {
+          "path": "docs/architecture.md",
+          "symbol": "triage only and an export is a file carried off-platform. The bound is 20,000 rows per export: when the chosen"
+        },
+        {
+          "path": "src/services/content/submissions.ts",
+          "symbol": "export const EXPORT_LIMIT = 20_000"
+        },
+        {
+          "path": "src/app/actions/submissions.ts",
+          "symbol": "export async function exportSubmissionsAsCsvAction("
+        },
+        {
+          "path": "src/components/forms/ExportCsvButton.tsx",
+          "symbol": "{ value: 'all', label: 'Inbox and Spam' },"
+        }
+      ],
+      "stamp": "S-10",
+      "result": "added",
+      "note": "ADDED: verified against forqsite cp-PM161-main on 2026-12-25."
     }
   ],
   "closed": [
