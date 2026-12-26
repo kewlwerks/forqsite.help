@@ -21,3 +21,7 @@ scripts/deploy.env
 # release.sh's full stale-claims report (INFRA-021) — local only: forqsite commit
 # subjects can name a deployment.
 /.release-report.txt
+
+# Operator-private notes (security handoffs for the private forqsite repo). This repo is public:
+# nothing under .private/ is ever tracked.
+/.private/
