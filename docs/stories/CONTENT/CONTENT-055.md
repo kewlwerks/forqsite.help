@@ -13,6 +13,7 @@ primary_files:
 touches:
   - index.html
   - docs/claims-manifest.json
+  - gap-handoff.html
 narrative_roles: []
 ---
 
@@ -62,3 +63,10 @@ way earlier phases retired claims (see `docs/architecture.md`, claims manifest s
 ## Out of scope
 
 - Changing forqsite's scoring or install page (handed to the operator privately).
+
+## Scope widenings
+
+| path | reason | widened_at |
+| --- | --- | --- |
+| gap-handoff.html | Ensures 4 puts the 'fixes come from one place' line on both pages; the spec omitted the gap page from touches. | 2026-12-26T03:11:01Z |
+
