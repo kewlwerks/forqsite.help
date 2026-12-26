@@ -2,7 +2,7 @@
 id: CONTENT-056
 rail: CONTENT
 title: "Release Phase 18 against cp-PM161-main (or the newest clean checkpoint)"
-status: planned
+status: complete
 phase: "18"
 story_class: content
 auth_gated: false
