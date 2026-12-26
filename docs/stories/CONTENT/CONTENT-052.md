@@ -41,3 +41,10 @@ It runs on `main` after CONTENT-050 and CONTENT-051 have merged.
 
 1. Every stamp on both pages names the release commit.
 2. The drift check exits 0 against the live site.
+
+## Evidence
+
+Released 2026-12-25 against `cp-PM161-main` (`58f8d97c`) under step 2, because its check was clean
+(84 claims, 0 stale, 0 reopened). The commands run were `release.sh --dry-run cp-PM161-main`
+and `release.sh --yes cp-PM161-main`. Release commit `f13ed0d`, tag `rel-58f8d97c`. The drift check
+reported the served bytes match the ref for both bundles.

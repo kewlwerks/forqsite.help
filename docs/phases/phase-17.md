@@ -17,6 +17,9 @@ checkpoint is `cp-PM160-main` (`9d83c5e3`, 2026-12-21), 861 commits later. Bring
 in line with that checkpoint, add the operator-facing features that arrived in between, and
 release the result through `release.sh`.
 
+**Outcome (2026-12-25):** `cp-PM161-main` (`58f8d97c`) was tagged before the release, with a clean
+check, so the phase released against it as `rel-58f8d97c` (CONTENT-053 and CONTENT-052).
+
 forqsite's `main` is further on (PM161 is in progress). Work after the checkpoint is not
 documented here.
 

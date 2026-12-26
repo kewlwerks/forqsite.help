@@ -24,7 +24,7 @@ forqsite tagged `cp-PM161-main` after this phase was planned. The checker report
 0 reopened against it, so CONTENT-052 can release against it. One operator-facing change in
 PM161 is not on the site: the Forms page's CSV export (forqsite Story CTA-027, commit
 `1f1a5810`). The site has never described the export, and the Spam folder section now needs it,
-because a flagged post can only leave the platform this way.
+because the export is the in-app way to carry Spam folder posts off the platform.
 
 All references are to forqsite at `cp-PM161-main`. The source of truth is the "CSV export
 (Story CTA-027)" paragraph in `docs/architecture.md`, with `src/app/actions/submissions.ts`,
