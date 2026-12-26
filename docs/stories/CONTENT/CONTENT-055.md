@@ -34,8 +34,9 @@ scoring can be avoided.
      `/platform-admin/form-spam`.
    - Keep the retention, digest, Not spam and per-site override statements.
 2. **Human check.** Say plainly that the check is one scoring signal, not a gate: a post that
-   arrives without a solution is still taken and scored. Setting the key makes bot posts likelier
-   to be flagged, but does not refuse them. Keep the key, 503, start-up length rule and FormGuard
+   arrives without a solution is still taken and scored. (A sentence saying that setting the key
+   makes bot posts likelier to be flagged was dropped after review: it overstates what the key does.)
+   Keep the key, 503, start-up length rule and FormGuard
    statements.
 3. **`file:` pack installs.** Both places that say "forqsite's pin check rejects it" say instead
    that the pin check rejects a `file:` pin when you run it, that nothing runs it for you, and
