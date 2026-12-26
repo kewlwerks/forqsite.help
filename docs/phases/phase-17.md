@@ -48,12 +48,14 @@ the Phase 16 rulings (2026-11-19) unchanged:
 |----|-------|--------|
 | CONTENT-050 | Self-hoster routes: correct what changed by cp-PM160-main, and add spam filter, human check, AI models, fonts and site settings | complete |
 | CONTENT-051 | Provider lifecycle, SDK and known gaps at cp-PM160-main | complete |
+| CONTENT-053 | Forms export of Inbox and Spam posts, at cp-PM161-main | planned |
 | CONTENT-052 | Release against cp-PM160-main (or the newest checkpoint at run time) | planned |
 
 ## Story ordering
 
-CONTENT-050 → 051 → 052. The first two edit the same bundles and manifest, so they were built
-together. CONTENT-052 is the operator's, and starts only from a checker run with 0 stale and
+CONTENT-050 → 051 → 053 → 052. The first two edit the same bundles and manifest, so they were built
+together. CONTENT-053 was added on 2026-12-25, when `cp-PM161-main` had been tagged with a clean
+check: it adds the one operator-facing change in PM161, and CONTENT-052 then releases against it. CONTENT-052 is the operator's, and starts only from a checker run with 0 stale and
 0 reopened.
 
 ## What happened (2026-12-24)
