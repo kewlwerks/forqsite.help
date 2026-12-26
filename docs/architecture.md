@@ -32,7 +32,7 @@ the deployment either); no database
 ## Era and phase currency
 
 Current era: `001` — `docs/eras/001-initial.md`
-Current phase: 16 — Catch up with forqsite at cp-PM124-main, now that forqsite.com sends readers here
+Current phase: 17 — Catch up with forqsite at cp-PM160-main
 
 `docs/phases/index.md` is the source of truth for phase status. The two lines above
 and below are pointers into that record, not a second copy of it.
