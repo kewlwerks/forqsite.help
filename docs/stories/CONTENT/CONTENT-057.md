@@ -2,7 +2,7 @@
 id: CONTENT-057
 rail: CONTENT
 title: "Quote forqsite's source only where the quote reveals nothing an attacker can use"
-status: planned
+status: complete
 phase: "18"
 story_class: content
 auth_gated: false
