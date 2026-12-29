@@ -52,7 +52,7 @@ touches: []
   include it only if it doesn't make the env table unwieldy.
 - Dev setup step 2 notes which `.env.local.example` values arrive pre-filled for dev
   (`DATABASE_URL` pointing at a local Postgres, MinIO `minioadmin`/`minioadmin`,
-  `PLATFORM_ADMIN_EMAIL=dev@forqsite.test` / `devpassword123`), and that the dev admin
+  `PLATFORM_ADMIN_EMAIL` / `PLATFORM_ADMIN_PASSWORD`), and that the dev admin
   credentials are consumed by `db:seed-platform` via `PLATFORM_ADMIN_*`.
 - Restore procedure includes a line that restores should target a freshly created empty
   database (`createdb forqsite`), not one with existing data, since `restore.sh` does not

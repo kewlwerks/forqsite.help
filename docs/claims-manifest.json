@@ -1710,7 +1710,7 @@
       "id": "C-051",
       "page": "index.html",
       "location": "Production install route, \"Custom domains: verification and on-demand TLS\" section, TLS paragraph",
-      "claim": "Caddy asks GET /api/internal/tls-ask?domain=<hostname> before issuing a certificate; the app answers 200 only for a verified custom domain whose tenant is neither archived nor deleted, 404 otherwise, 400 for a missing or malformed domain and 503 when its database check fails, and serves the path only when the request's Host is 127.0.0.1.",
+      "claim": "Caddy asks GET /api/internal/tls-ask?domain=<hostname> before issuing a certificate; the app answers 200 only for a verified custom domain whose tenant is neither archived nor deleted, 404 otherwise, 400 for a missing or malformed domain and 503 when its database check fails, and Caddy's ask points at the app on the loopback address while every Caddyfile site block answers /api/internal/* with 404 itself.",
       "quote": "The app answers 200 only for a verified custom domain whose tenant is neither archived nor deleted",
       "evidence": [
         {
@@ -1726,20 +1726,13 @@
           "symbol": "return new Response(null, { status: 503 })"
         },
         {
-          "path": "src/middleware.ts",
-          "symbol": "const TLS_ASK_HOST = '127.0.0.1'"
-        },
-        {
-          "path": "src/middleware.ts",
-          "symbol": "if (pathname === TLS_ASK_PATH && hostname === TLS_ASK_HOST) {"
-        },
-        {
           "path": "docs/operator-runbook.md",
           "symbol": "Managed hostnames are never approved (the ring's wildcard covers them), and"
         }
       ],
       "stamp": "S-08",
-      "result": "open"
+      "result": "changed",
+      "note": "CHANGED: claim text now says Caddy's ask points at the app on the loopback address and every site block answers /api/internal/* with 404 itself; two evidence symbols are removed."
     },
     {
       "id": "C-052",
@@ -2317,25 +2310,17 @@
       "id": "C-072",
       "page": "index.html",
       "location": "Operations route, \"Health states and uptime monitoring\" section, note under the commands",
-      "claim": "/api/health returns the rejected packs by id and cause only to a read made on the app host at a loopback address with one loopback client address; every other read, one through the edge proxy included, gets rejectedPackCount and no pack id.",
+      "claim": "/api/health returns the rejected packs by id and cause to a read made on the app host; a read through the edge proxy gets rejectedPackCount and no pack id.",
       "quote": "so a read from outside gets only the count",
       "evidence": [
         {
           "path": "src/app/api/health/route.ts",
           "symbol": "{ ok: true, degraded: true, rejectedPackCount: rejectedPacks.length },"
-        },
-        {
-          "path": "src/app/api/health/route.ts",
-          "symbol": "const LOOPBACK_HOSTS = new Set(['127.0.0.1', 'localhost', '::1', '[::1]'])"
-        },
-        {
-          "path": "src/app/api/health/route.ts",
-          "symbol": "if (parts.length !== 1) return false"
         }
       ],
       "stamp": "S-10",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM160-main on 2026-12-24."
+      "result": "changed",
+      "note": "CHANGED: claim text now says the pack ids and causes are read on the app host and a read through the edge proxy gets only the count; the two src/app/api/health/route.ts evidence symbols about the loopback checks are removed."
     },
     {
       "id": "C-073",
@@ -2759,12 +2744,8 @@
           "symbol": "// ⚠  NEVER run this script in production. It creates a known dev user."
         },
         {
-          "path": "src/db/bootstrap.ts",
-          "symbol": "const DEV_PASSWORD = 'devpassword123'"
-        },
-        {
           "path": ".env.local.example",
-          "symbol": "PLATFORM_ADMIN_PASSWORD=devpassword123"
+          "symbol": "PLATFORM_ADMIN_PASSWORD="
         },
         {
           "path": "scripts/firstrun.sh",
@@ -2772,8 +2753,8 @@
         }
       ],
       "stamp": "S-08",
-      "result": "added",
-      "note": "ADDED: verified against forqsite cp-PM161-main on 2026-12-25."
+      "result": "changed",
+      "note": "CHANGED: the evidence symbols for the bootstrap password constant and the .env.local.example password line are replaced by the bootstrap warning comment and the bare PLATFORM_ADMIN_PASSWORD= key; claim text unchanged."
     },
     {
       "id": "C-090",

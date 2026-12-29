@@ -13,6 +13,7 @@ primary_files:
 touches:
   - index.html
   - docs/claims-manifest.json
+  - docs/stories/CONTENT/CONTENT-002.md
 narrative_roles: []
 ---
 
@@ -74,6 +75,7 @@ changes gets a `changed` note that says what changed, not why it was a risk.
 3. An operator can still set up the dev admin, Caddy's on-demand TLS with the 404 matcher in every
    block, and read the pack list on the app host, from the page alone.
 4. No other evidence symbol is removed.
+6. No tracked file prints the dev admin password value (added after review: `docs/stories/CONTENT/CONTENT-002.md` carried it).
 5. `FORQSITE_CLONE=/mnt/work/forqsite python3 scripts/stale-claims.py --no-commits cp-PM161-main`
    reports 0 stale, 0 unverified and 0 reopened. All selftests pass, and
    `bundle-template.py verify` passes on both bundles.
@@ -83,3 +85,10 @@ changes gets a `changed` note that says what changed, not why it was a risk.
 - Rewriting git history. Older manifest and page versions stay in the public history. That is
   the operator's call, and it is not part of this story.
 - Changing forqsite itself (handed to the operator privately).
+
+## Scope widenings
+
+| path | reason | widened_at |
+| --- | --- | --- |
+| docs/stories/CONTENT/CONTENT-002.md | Review MEDIUM: an old story spec still printed the dev admin password value; the repo is public. | 2026-12-29T02:58:09Z |
+
