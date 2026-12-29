@@ -2,7 +2,7 @@
 id: CONTENT-058
 rail: CONTENT
 title: "Deploy CONTENT-057 against cp-PM161-main"
-status: planned
+status: complete
 phase: "18"
 story_class: content
 execution: orchestrator

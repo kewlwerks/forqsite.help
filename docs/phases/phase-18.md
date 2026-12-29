@@ -38,7 +38,7 @@ forqsite itself went to the operator privately, not to `docs/cer/backlog.md`.
 | CONTENT-055 | Spam filter and pack install wording that neither overstates nor over-explains | complete |
 | CONTENT-056 | Release Phase 18 against cp-PM161-main (or the newest clean checkpoint) | complete |
 | CONTENT-057 | Quote forqsite's source only where the quote reveals nothing an attacker can use | complete |
-| CONTENT-058 | Deploy CONTENT-057 against cp-PM161-main | planned |
+| CONTENT-058 | Deploy CONTENT-057 against cp-PM161-main | complete |
 
 ## Story ordering
 
