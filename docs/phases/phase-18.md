@@ -37,11 +37,17 @@ forqsite itself went to the operator privately, not to `docs/cer/backlog.md`.
 | CONTENT-054 | Install and backup steps that are safe to follow as written | complete |
 | CONTENT-055 | Spam filter and pack install wording that neither overstates nor over-explains | complete |
 | CONTENT-056 | Release Phase 18 against cp-PM161-main (or the newest clean checkpoint) | complete |
+| CONTENT-057 | Quote forqsite's source only where the quote reveals nothing an attacker can use | planned |
+| CONTENT-058 | Deploy CONTENT-057 against cp-PM161-main | planned |
 
 ## Story ordering
 
 CONTENT-054 → 055 → 056. 054 and 055 edit the same bundle and manifest, so they are built in
 sequence, not in parallel. CONTENT-056 is the orchestrator's release.
+
+CONTENT-057 → 058 were added on 2026-12-28. The operator asked to remove any quote of forqsite's
+private source from the public manifest whose content is a security risk. The same rule applies to
+the page. 058 deploys 057 the way 056 deployed 054 and 055.
 
 ## Backlog promotions
 
