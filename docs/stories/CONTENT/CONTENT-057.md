@@ -75,10 +75,10 @@ changes gets a `changed` note that says what changed, not why it was a risk.
 3. An operator can still set up the dev admin, Caddy's on-demand TLS with the 404 matcher in every
    block, and read the pack list on the app host, from the page alone.
 4. No other evidence symbol is removed.
-6. No tracked file prints the dev admin password value (added after review: `docs/stories/CONTENT/CONTENT-002.md` carried it).
 5. `FORQSITE_CLONE=/mnt/work/forqsite python3 scripts/stale-claims.py --no-commits cp-PM161-main`
    reports 0 stale, 0 unverified and 0 reopened. All selftests pass, and
    `bundle-template.py verify` passes on both bundles.
+6. No tracked file prints the dev admin password value (added after review: `docs/stories/CONTENT/CONTENT-002.md` carried it).
 
 ## Out of scope
 
