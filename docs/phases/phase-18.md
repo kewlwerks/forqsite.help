@@ -68,6 +68,16 @@ Do Later as CER-075 to CER-078.
   (CER-079). The release job's last steps were run directly: deploy and drift-check at `37b1e2b`,
   then push. The story's Evidence section has the detail.
 
+## What happened (2026-12-28)
+
+- The operator asked to remove any quote of forqsite's private source whose content is a risk.
+  Of the manifest's ~210 code quotes, six were removed in three groups (CONTENT-057). The page and
+  the claim text were changed to match. The rest were judged safe and kept.
+- CONTENT-057 passed review with one MEDIUM: an older story spec still carried a value the story
+  removes. The orchestrator widened scope to that file and fixed it before merge.
+- CONTENT-058 deployed and drift-checked at `dccbc82`, the same way CONTENT-056 did (CER-079).
+  Earlier versions remain in the public git history; rewriting it was left to the operator.
+
 ## Schema delivery
 
 For each new persistent schema object (table, collection, migration) introduced in

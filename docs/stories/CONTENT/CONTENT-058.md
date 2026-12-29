@@ -30,3 +30,9 @@ CONTENT-057 changes page text and manifest evidence against the same forqsite ta
 
 1. The drift check reports that the served bytes match the ref for both bundles.
 2. main matches origin/main.
+
+## Evidence
+
+- 2026-12-29: `scripts/deploy.sh --ref dccbc82` and `scripts/drift-check.sh --ref dccbc82`. The drift
+  check reported "ok — served bytes match the ref for all 2 bundles". The checker against
+  `cp-PM161-main` reported 92 claims, 0 stale, 0 unverified, 0 reopened.
